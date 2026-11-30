@@ -189,6 +189,12 @@
               <span class="err" id="pay-err"></span>
             </div>
             <div>
+              <label for="base">Base salary, per year ($)</label>
+              <input type="text" id="base" inputmode="decimal" value="110,000" aria-describedby="base-hint base-err">
+              <span class="hint" id="base-hint">Used for benefits and the recruiter fee. Starts at half of on-target pay.</span>
+              <span class="err" id="base-err"></span>
+            </div>
+            <div>
               <label for="ramp">Months until they're fully up to speed</label>
               <input type="number" id="ramp" min="0" max="60" step="any" inputmode="decimal" value="5" aria-describedby="ramp-err">
               <span class="err" id="ramp-err"></span>
@@ -231,14 +237,15 @@
             <legend>What the hire costs</legend>
             <div class="grid">
               <div>
-                <label for="load">Benefits and payroll taxes (% added to pay, often 15-25%)</label>
-                <input type="number" id="load" min="0" max="100" step="any" inputmode="decimal" value="20" aria-describedby="load-err">
+                <label for="load">Benefits, insurance and payroll taxes (% of base)</label>
+                <input type="number" id="load" min="0" max="100" step="any" inputmode="decimal" value="35" aria-describedby="load-hint load-err">
+                <span class="hint" id="load-hint">Starts at 35% of base. Sources are below.</span>
                 <span class="err" id="load-err"></span>
               </div>
               <div>
                 <label for="fee">Recruiter or hiring fee, one time ($)</label>
-                <input type="text" id="fee" inputmode="decimal" value="25,000" aria-describedby="fee-hint fee-err">
-                <span class="hint" id="fee-hint">Recruiter fee, laptop, travel to onboard. Use 0 if none.</span>
+                <input type="text" id="fee" inputmode="decimal" value="27,500" aria-describedby="fee-hint fee-err">
+                <span class="hint" id="fee-hint">Starts at 25% of base, the usual contingency fee. Laptop and travel can go here too. Use 0 if none.</span>
                 <span class="err" id="fee-err"></span>
               </div>
               <div>
@@ -384,7 +391,7 @@
       <div class="body">
         <h2>The assumptions</h2>
         <ul>
-          <li><strong>Cost</strong> is total pay at target, plus benefits and taxes, plus tools, every month from day one. Commission is counted in full even while they ramp, which is the cautious view, so the split between base and commission doesn't change the answer. The recruiter or hiring fee lands in month one.</li>
+          <li><strong>Cost</strong> is total pay at target, plus benefits, insurance and payroll taxes at the rate you set (35% of base to start), plus tools, every month from day one. Commission is counted in full even while they ramp, which is the cautious view. The recruiter or hiring fee lands in month one, and starts at 25% of base.</li>
           <li><strong>Ramp</strong>: month one is onboarding, with no new deals started. From month two, output rises in a straight line and reaches full speed once the ramp months have passed.</li>
           <li><strong>Full output</strong> is live deals per month times win rate times deal size, or your quota divided by twelve. Either way, it's then multiplied by the share they actually hit.</li>
           <li><strong>Sales cycle</strong>: deals they start in a month sign that many months later.</li>
@@ -397,6 +404,9 @@
           <li>Results are averages, so you'll see fractions of deals. The first signed deal is the month the expected count reaches one whole deal. Treat all of it as a planning sketch, not a forecast.</li>
           <li>It doesn't count the founder's time spent coaching the hire, which is real and worth planning for.</li>
         </ul>
+        <h2>Where the starting numbers come from</h2>
+        <p>Benefits, insurance and payroll taxes start at 35% of base. The <a href="https://www.bls.gov/news.release/archives/ecec_09092026.htm">Bureau of Labor Statistics</a> put benefits at 31.5% of total compensation for full-time private-industry workers in June 2026 ($17.03 of $54.00 an hour, released September 9, 2026). Employers pay about $20,143 a year for family health coverage and $7,885 for single coverage, from the <a href="https://www.kff.org/health-costs/2025-employer-health-benefits-survey/">KFF 2025 Employer Health Benefits Survey</a>. We use 35% of base because commission adds payroll tax.</p>
+        <p>The recruiter fee starts at 25% of base. Contingency recruiters typically charge 20 to 25% of first-year pay (<a href="https://www.indeed.com/career-advice/finding-a-job/headhunters-fee">Indeed, updated June 15, 2026</a>; <a href="https://www.shrm.org/topics-tools/news/talent-acquisition/how-to-work-effectively-executive-search-firm">SHRM</a>). Some charge on on-target pay, so get the basis in writing.</p>
       </div>
     </div>
   </article>
@@ -436,7 +446,9 @@
     var ramp = n(i.ramp), cycle = Math.round(n(i.cycle));
     var acv = n(i.acv), win = pct(i.win), attain = pct(i.attain), gm = pct(i.margin), churn = pct(i.churn);
     var pipeline = n(i.pipeline);
-    var monthlyCost = ote * (1 + load) / 12 + tools;
+    var basePay = n(i.base);
+    if (!(basePay > 0)) basePay = ote;
+    var monthlyCost = (ote + basePay * load) / 12 + tools;
     var capacity = i.mode === "quota" ? n(i.quota) / 12 : n(i.opps) * win * acv;   // per month at 100%
     var expected = capacity * attain;                                                 // per month at full speed
     var r = {
@@ -562,7 +574,7 @@
   (function () {
     var CAP = 10000000, CASH_CAP = 1000000000;
     var FIELDS = {
-      pay: "money", ramp: "months", cycle: "months", acv: "money", opps: "count", quota: "money",
+      pay: "money", base: "money", ramp: "months", cycle: "months", acv: "money", opps: "count", quota: "money",
       load: "pct", fee: "money", tools: "money", win: "pct", attain: "pct", pipeline: "money",
       margin: "pct", churn: "pct", cash: "money", burn: "money"
     };
@@ -570,8 +582,8 @@
     var OPTIONAL = { cash: true, burn: true };
     var FINE = ["load", "fee", "tools", "win", "attain", "pipeline", "billing", "margin", "churn", "cash", "burn"];
     var DEFAULTS = {
-      pay: 220000, ramp: 5, cycle: 3, acv: 30000, mode: "opps", opps: 8, quota: 600000,
-      load: 20, fee: 25000, tools: 500, win: 20, attain: 70, pipeline: 0,
+      pay: 220000, base: 110000, ramp: 5, cycle: 3, acv: 30000, mode: "opps", opps: 8, quota: 600000,
+      load: 35, fee: 27500, tools: 500, win: 20, attain: 70, pipeline: 0,
       billing: "monthly", margin: 80, churn: 12, cash: "", burn: ""
     };
     var PRESETS = {
@@ -581,12 +593,27 @@
              note: "Example starting point, not a benchmark: $50k deals billed a year up front, a five-month cycle, and 5 live deals a month. Change anything to match your business." },
       services: { set: { acv: 60000, billing: "monthly", cycle: 4, opps: 5, mode: "opps", margin: 45 },
                   note: "Example starting point, not a benchmark: $60k deals with a lot of delivery work, so a 45% gross margin, billed monthly. Change anything to match your business." },
-      bridge: { set: { ramp: 6.2, pay: 200000, mode: "quota", quota: 875000 },
-                note: "From The Bridge Group: 6.2-month ramp, $200K pay at target, and an $875K median SaaS quota (<a href=\"https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics\">2026 AE report</a>). Pay splits about 53:47 base to variable (<a href=\"https://blog.bridgegroupinc.com/2024-ae-metrics-compensation-benchmark\">2024 report</a>). Only 48% of AEs hit quota in 2026, so set the share they hit for your team. Everything else stays as you had it." }
+      bridge: { set: { ramp: 6.2, pay: 200000, base: 106000, mode: "quota", quota: 875000 },
+                note: "From The Bridge Group: 6.2-month ramp, $200K pay at target, and an $875K median SaaS quota (<a href=\"https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics\">2026 AE report</a>). Pay splits about 53:47 base to variable (<a href=\"https://blog.bridgegroupinc.com/2024-ae-metrics-compensation-benchmark\">2024 report</a>), so base is set to $106K. Only 48% of AEs hit quota in 2026, so set the share they hit for your team. Everything else stays as you had it." }
     };
     var DEFAULT_NOTE = "The first three are example starting points, not benchmarks. Change anything to match your business.";
     var el = function (id) { return document.getElementById(id); };
     var liveTimer = null, lastResult = null, lastOk = false;
+    var baseTouched = false, feeTouched = false;
+    function moneyValue(id) {
+      var v = Number(String(el(id).value).replace(/[$,\s]/g, ""));
+      return isFinite(v) && v > 0 ? v : 0;
+    }
+    function syncDerived(fromId) {
+      if (fromId === "pay" && !baseTouched) {
+        var pay = moneyValue("pay");
+        if (pay > 0) setValue("base", Math.round(pay * 0.5));
+      }
+      if (!feeTouched) {
+        var b = moneyValue("base");
+        if (b > 0) setValue("fee", Math.round(b * 0.25));
+      }
+    }
 
     function money(v) {
       var a = Math.abs(v), s;
@@ -1018,7 +1045,7 @@
 
     // Share link: every input goes in the query string, with a version number so old links keep working.
     // The page address itself is not rewritten as you type, so what you type stays in this tab until you copy a link.
-    var URL_VERSION = "1";
+    var URL_VERSION = "2";
     function shareURL() {
       var cur = currentValues(), q = ["v=" + URL_VERSION];
       Object.keys(DEFAULTS).forEach(function (k) {
@@ -1046,6 +1073,16 @@
         var bs = Number(params.get("base") || 0), cm = Number(params.get("commission") || 0);
         if (isFinite(bs) && isFinite(cm) && bs >= 0 && cm >= 0) { setValue("pay", bs + cm); any = true; }
       }
+      // v1 links applied the benefits rate to total pay at target. If a v1 link has no base, set base equal to pay so that math stays the same.
+      if (any && !params.has("base") && params.get("v") !== URL_VERSION) {
+        var payNow = Number(String(el("pay").value).replace(/[$,\s]/g, ""));
+        if (isFinite(payNow) && payNow > 0) setValue("base", payNow);
+        baseTouched = true;
+        feeTouched = params.has("fee");
+      } else if (params.has("base") || params.has("fee")) {
+        if (params.has("base")) baseTouched = true;
+        if (params.has("fee")) feeTouched = true;
+      }
       if (touchedFine) el("finetune").open = true;
       return any;
     }
@@ -1064,15 +1101,29 @@
     function applyPreset(name) {
       var p = PRESETS[name];
       Object.keys(p.set).forEach(function (k) { setValue(k, p.set[k]); });
+      if (p.set.base !== undefined) baseTouched = true;
+      else if (p.set.pay !== undefined && !baseTouched) setValue("base", Math.round(p.set.pay * 0.5));
+      if (!feeTouched && (p.set.base !== undefined || p.set.pay !== undefined)) {
+        var b = moneyValue("base");
+        if (b > 0) setValue("fee", Math.round(b * 0.25));
+      }
       render();
     }
     function resetAll() {
+      baseTouched = false;
+      feeTouched = false;
       Object.keys(DEFAULTS).forEach(function (k) { setValue(k, DEFAULTS[k]); });
       render();
     }
 
     Object.keys(FIELDS).forEach(function (id) {
-      el(id).addEventListener("input", function (e) { if (FIELDS[id] === "money") formatMoneyInput(e.target); render(); });
+      el(id).addEventListener("input", function (e) {
+        if (id === "base") baseTouched = true;
+        if (id === "fee") feeTouched = true;
+        if (FIELDS[id] === "money") formatMoneyInput(e.target);
+        if (id === "pay" || id === "base") syncDerived(id);
+        render();
+      });
       el(id).addEventListener("change", render);
     });
     SELECTS.forEach(function (id) { el(id).addEventListener("change", render); });
