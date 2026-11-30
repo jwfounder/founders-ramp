@@ -186,7 +186,7 @@ const CAPTURE_WHAT = {
 };
 const BAND_TITLES = {
   "hire-ae": "Ready. Hire an AE.", "sdr-first": "Ready. Think about an SDR first.", "still-sdr": "Close. You are still the SDR.",
-  "write-it-down": "Close. Write down how you sell first.", "not-yet": "Not yet. Get the signal first.", "not-yet-sdr": "Not yet. You are the SDR.",
+  "write-it-down": "Close. Get clear on how you sell first.", "not-yet": "Not yet. Get the signal first.", "not-yet-sdr": "Not yet. You are the SDR.",
 };
 export function buildCaptureNotice({ email, source, detail }) {
   const what = CAPTURE_WHAT[source] || source;
