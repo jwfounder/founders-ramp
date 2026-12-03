@@ -9,7 +9,7 @@ article.essay .body li { margin: 0 0 10px; }
   max-width: 42rem;
   background: var(--bg-2);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--red);
+  border-left: 3px solid var(--accent);
   padding: 16px 18px 14px;
   margin: 0 0 28px;
 }

@@ -16,27 +16,27 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"First hire payback calculator","url":"https://www.foundersramp.net/tools/first-hire-payback/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://www.foundersramp.net/#org","name":"Founders Ramp","logo":{"@type":"ImageObject","url":"https://www.foundersramp.net/assets/logo.jpg"}}}]}
   </script>
-  <link rel="preload" href="/fonts/IBMPlexSans-400-latin-a68a20.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BarlowCondensed-700-latin-f60870.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=f1">
-  <link rel="stylesheet" href="/css/site.css?v=os36">
+  <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/LibreFranklin-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=b1">
+  <link rel="stylesheet" href="/css/site.css?v=b1">
   <style>
     .payback .wide { max-width: 64rem; }
     .payback .calc { margin: 0 0 28px; }
     .payback fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
-    .payback legend { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .02em; padding: 0; margin: 0 0 2px; }
+    .payback legend { font-family: "Libre Franklin", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .02em; padding: 0; margin: 0 0 2px; }
     .payback .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
     .payback .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .payback .err { display: block; font-size: 13px; color: var(--red-2); font-weight: 600; margin-top: 4px; }
+    .payback .err { display: block; font-size: 13px; color: var(--accent-2); font-weight: 600; margin-top: 4px; }
     .payback .err:empty { display: none; }
-    .payback input[aria-invalid="true"] { border-color: var(--red); outline: 1px solid var(--red); }
+    .payback input[aria-invalid="true"] { border-color: var(--accent); outline: 1px solid var(--accent); }
     .payback input[type="text"] { width: 100%; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); padding: 10px 12px; font-size: 18px; font-family: inherit; }
     .payback input[type="number"] { font-family: inherit; }
     .payback select { width: 100%; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); padding: 10px 12px; font-size: 16px; font-family: inherit; }
     .payback .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
     .payback .presets .lead { font-size: 13px; color: var(--muted); margin-right: 2px; }
     .payback .chip { font: inherit; font-size: 14px; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-    .payback .chip[aria-pressed="true"] { border-color: var(--red); background: rgba(225,6,0,.06); color: var(--red-2); font-weight: 600; }
+    .payback .chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(47,93,138,.06); color: var(--accent-2); font-weight: 600; }
     .payback .linkish { font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 6px 4px; }
     .payback .preset-note { font-size: 13px; color: var(--muted); margin: 0 0 18px; max-width: 46rem; }
     .payback .preset-note a { color: var(--muted); }
@@ -45,15 +45,15 @@
     .payback details.finetune > summary span { font-weight: 400; color: var(--muted); font-size: 14px; }
     .payback details.finetune[open] > summary { margin-bottom: 8px; }
     .payback .hero-result { margin: 0 0 24px; }
-    .payback .verdict { color: var(--red); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin: 0 0 8px; min-height: 1em; }
-    .payback .headline { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.02; margin: 0 0 16px; max-width: 46rem; }
+    .payback .verdict { color: var(--accent); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin: 0 0 8px; min-height: 1em; }
+    .payback .headline { font-family: "Libre Franklin", sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.02; margin: 0 0 16px; max-width: 46rem; }
     .payback .results.three { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
     .payback .result span { display: block; font-size: 13px; color: var(--muted); }
     .payback .say { font-size: 17px; margin: 18px 0 0; max-width: 46rem; }
     .payback .say p { margin: 0 0 10px; }
     .payback .flag { color: var(--muted); font-size: 15px; border-left: 3px solid var(--line); padding-left: 12px; }
-    .payback .warn { color: var(--red-2); font-weight: 600; }
-    .payback .solves { background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--red); padding: 14px 18px 6px; margin: 16px 0 0; max-width: 46rem; }
+    .payback .warn { color: var(--accent-2); font-weight: 600; }
+    .payback .solves { background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 18px 6px; margin: 16px 0 0; max-width: 46rem; }
     .payback .solves h3 { margin: 0 0 8px; font-size: 17px; }
     .payback .solves ul { margin: 0 0 8px; padding-left: 1.1rem; }
     .payback .solves li { margin: 0 0 6px; }
@@ -66,19 +66,19 @@
     .payback .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
     .payback .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
     .payback .legend .k-cost { border-color: var(--ink); }
-    .payback .legend .k-signed { border-color: var(--red); }
-    .payback .legend .k-cash { border-color: var(--red); border-top-style: dashed; }
-    .payback .legend .k-valley { width: 14px; height: 12px; border: 0; background: rgba(225,6,0,.14); }
+    .payback .legend .k-signed { border-color: var(--accent); }
+    .payback .legend .k-cash { border-color: var(--accent); border-top-style: dashed; }
+    .payback .legend .k-valley { width: 14px; height: 12px; border: 0; background: rgba(47,93,138,.14); }
     .payback svg { width: 100%; height: auto; display: block; }
-    .payback svg text { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; fill: var(--muted); }
+    .payback svg text { font-family: "Inter", system-ui, sans-serif; font-size: 12px; fill: var(--muted); }
     .payback svg .mark { font-size: 12px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-    .payback svg .valley { font-size: 13px; font-weight: 600; fill: var(--red-2); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .payback svg .valley { font-size: 13px; font-weight: 600; fill: var(--accent-2); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
     .payback .levers { margin: 0 0 28px; }
     .payback .levers h2 { font-size: 30px; margin: 0 0 4px; }
     .payback .levers .sub { margin: 0 0 14px; font-size: 15px; }
     .payback .lever { display: grid; grid-template-columns: 15rem 1fr 9rem; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
     .payback .lever .track { background: var(--line); height: 12px; }
-    .payback .lever .bar { background: var(--red); height: 12px; display: block; }
+    .payback .lever .bar { background: var(--accent); height: 12px; display: block; }
     .payback .lever .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
     .payback .result b.soft { font-family: inherit; font-size: 16px; font-weight: 600; color: var(--muted); padding-top: 8px; }
     .payback .lever .val b { color: var(--ink); }
@@ -90,7 +90,7 @@
     .payback th, .payback td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
     .payback th { position: sticky; top: 0; background: var(--bg-2); color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
     .payback th:first-child, .payback td:first-child { text-align: left; }
-    .payback tr.hit td { background: rgba(225,6,0,.06); }
+    .payback tr.hit td { background: rgba(47,93,138,.06); }
     .payback .wrong p { margin: 0 0 10px; }
     .cta-block { margin: 8px 0 24px; }
     .cta-block .cta-sub { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
@@ -101,7 +101,7 @@
       .payback .lever { grid-template-columns: 11rem 1fr 7.5rem; }
     }
     @media (max-width: 720px) {
-      .sticky-bar { display: flex; justify-content: space-between; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--chrome); color: var(--chrome-ink); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); font-size: 14px; border-top: 2px solid var(--red); transition: transform .2s ease; }
+      .sticky-bar { display: flex; justify-content: space-between; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--chrome); color: var(--chrome-ink); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); font-size: 14px; border-top: 2px solid var(--accent); transition: transform .2s ease; }
       .sticky-bar b { font-weight: 600; color: #fff; }
       .sticky-bar span { white-space: nowrap; }
       .sticky-bar.away { transform: translateY(110%); }
@@ -115,7 +115,7 @@
       .payback .levers h2 { font-size: 26px; }
     }
   </style>
-  <link rel="stylesheet" href="/css/nav.css?v=nav3">
+  <link rel="stylesheet" href="/css/nav.css?v=b1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.foundersramp.net/#org","name":"Founders Ramp","legalName":"Founders Ramp LLC","url":"https://www.foundersramp.net/","logo":{"@type":"ImageObject","url":"https://www.foundersramp.net/assets/logo.jpg"},"email":"jw@foundersramp.net","description":"Founders Ramp helps founders build a repeatable way to sell before they hire sellers.","address":{"@type":"PostalAddress","addressLocality":"Tampa","addressRegion":"FL","addressCountry":"US"},"founder":{"@id":"https://www.foundersramp.net/#justin"},"sameAs":["https://www.linkedin.com/company/foundersramp","https://x.com/FoundersRamp"]},{"@type":"WebSite","@id":"https://www.foundersramp.net/#website","url":"https://www.foundersramp.net/","name":"Founders Ramp","inLanguage":"en","publisher":{"@id":"https://www.foundersramp.net/#org"}},{"@type":"Person","@id":"https://www.foundersramp.net/#justin","name":"Justin Weller","jobTitle":"Founder","url":"https://www.foundersramp.net/about/justin-weller/","worksFor":{"@id":"https://www.foundersramp.net/#org"},"address":{"@type":"PostalAddress","addressLocality":"Tampa","addressRegion":"FL","addressCountry":"US"},"knowsAbout":["Founder-led sales","First sales hire","Enterprise software sales","Go-to-market strategy"],"sameAs":["https://www.linkedin.com/in/jweller","https://www.crunchbase.com/person/justin-weller-0d0d"]}]}
   </script>
@@ -123,13 +123,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.foundersramp.net/"}, {"@type": "ListItem", "position": 2, "name": "First hire payback calculator", "item": "https://www.foundersramp.net/tools/first-hire-payback/"}]}</script>
+<link href="/css/brand.css?v=b1" rel="stylesheet"/>
 </head>
 
 <body class="page-essay">
   <header class="chrome">
     <div class="wrap chrome-inner">
       <a class="brand" href="/">
-        <img src="/assets/logo-header.webp" alt="Founders Ramp" width="71" height="52">
+        <img src="/assets/fr-lockup.svg" alt="Founders Ramp" width="496" height="52">
       </a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
       <nav id="site-nav">
@@ -726,7 +727,7 @@
       var y = function (v) { return T + h - (v / top) * h; };
       var out = [];
       for (var v = 0; v <= top + 0.5; v += step) {
-        out.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#dde1e6"/>');
+        out.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#D8D3C8"/>');
         out.push('<text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + money(v) + '</text>');
       }
       var tick = show <= 24 ? (narrow ? 6 : 3) : show <= 36 ? 6 : 12;
@@ -738,15 +739,15 @@
         upper.push(x(m).toFixed(1) + "," + y(r.cumCost[m]).toFixed(1));
         lower.unshift(x(m).toFixed(1) + "," + y(Math.min(r.cumCash[m], r.cumCost[m])).toFixed(1));
       }
-      out.push('<polygon points="' + upper.concat(lower).join(" ") + '" fill="#e10600" fill-opacity=".10" stroke="none"/>');
+      out.push('<polygon points="' + upper.concat(lower).join(" ") + '" fill="#2F5D8A" fill-opacity=".10" stroke="none"/>');
       function line(arr, color, dash) {
         var pts = [];
         for (var j = 0; j <= show; j++) pts.push(x(j).toFixed(1) + "," + y(arr[j]).toFixed(1));
         return '<polyline fill="none" stroke="' + color + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="6 5"' : '') + ' stroke-linejoin="round" points="' + pts.join(" ") + '"/>';
       }
       out.push(line(r.cumCost, "#161616"));
-      out.push(line(r.cumCash, "#e10600", true));
-      out.push(line(r.cumGP, "#e10600"));
+      out.push(line(r.cumCash, "#2F5D8A", true));
+      out.push(line(r.cumGP, "#2F5D8A"));
       // Labels: try a few spots near each point and keep the first one that
       // stays inside the plot and clear of the lines, dots and other labels.
       var series = [r.cumCost, r.cumCash, r.cumGP], boxes = [], segs = [];
@@ -770,7 +771,7 @@
       function textWidth(label, fs, est) {
         try {
           ctx2d = ctx2d || document.createElement("canvas").getContext("2d");
-          ctx2d.font = "600 " + fs + 'px "IBM Plex Sans", system-ui, sans-serif';
+          ctx2d.font = "600 " + fs + 'px "Inter", system-ui, sans-serif';
           var wd = ctx2d.measureText(label).width;
           if (wd > 0) return wd + 2;
         } catch (e) {}
@@ -828,7 +829,7 @@
       var gx, gy1, gy2;
       if (hasValley) {
         gx = x(r.gapMonth); gy1 = y(r.cumCost[r.gapMonth]); gy2 = y(r.cumCash[r.gapMonth]);
-        out.push('<line x1="' + gx + '" x2="' + gx + '" y1="' + gy1 + '" y2="' + gy2 + '" stroke="#c10500" stroke-width="1.5" stroke-dasharray="3 3"/>');
+        out.push('<line x1="' + gx + '" x2="' + gx + '" y1="' + gy1 + '" y2="' + gy2 + '" stroke="#234A70" stroke-width="1.5" stroke-dasharray="3 3"/>');
         segs.push([gx, gy1, gx, gy2, 10]);
       }
       if (hasValley) {
@@ -847,8 +848,8 @@
       }
       marks.forEach(function (mk) {
         var label = mk[1], below = mk[2], cx = mk[3], cy = mk[4];
-        out.push('<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#e10600" stroke-opacity=".25"/>');
-        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#fff" stroke="#e10600" stroke-width="2.5"/>');
+        out.push('<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#2F5D8A" stroke-opacity=".25"/>');
+        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#fff" stroke="#2F5D8A" stroke-width="2.5"/>');
         function spots(lb) {
           var approx = textWidth(lb, 12, 6.8);
           var up = [[cx - 10, cy - 12, "end"], [cx + 10, cy - 12, "start"], [cx - 10, cy - 28, "end"], [cx + 10, cy - 28, "start"], [cx - 10, cy - 44, "end"], [cx + 10, cy - 44, "start"]];

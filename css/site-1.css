@@ -3,9 +3,9 @@
   margin-top: 28px;
 }
 .win {
-  border-top: 2px solid var(--red); padding: 12px 0 4px;
+  border-top: 2px solid var(--accent); padding: 12px 0 4px;
 }
-.win strong { display: block; font-size: 22px; font-family: "Barlow Condensed", sans-serif; }
+.win strong { display: block; font-size: 22px; font-family: "Libre Franklin", sans-serif; }
 .win span { color: var(--muted); font-size: 14px; }
 
 .stage {
@@ -27,8 +27,8 @@
   background: #fff;
 }
 .stage.ink img {
-  background: #0b0b0d;
-  border-color: #2a2a2e;
+  background: #161616;
+  border-color: #2b2b2b;
 }
 .stage figcaption {
   color: var(--muted);
@@ -38,7 +38,7 @@
 
 section { padding: 56px 0; border-bottom: 1px solid var(--line); }
 h2 {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 36px; margin: 0 0 8px; letter-spacing: .02em;
 }
 .sub { color: var(--muted); margin: 0 0 28px; max-width: 40rem; }
@@ -62,9 +62,9 @@ h2 {
   height: auto;
   display: flex;
   flex-direction: column;
-  border-top: 2px solid var(--red);
+  border-top: 2px solid var(--accent);
 }
-.card.topic:hover { border-color: var(--red); }
+.card.topic:hover { border-color: var(--accent); }
 .card.topic h3 {
   font-size: 26px;
   line-height: 1.15;
@@ -75,7 +75,7 @@ h2 {
 .card .more {
   margin-top: auto;
   padding-top: 16px;
-  color: var(--red);
+  color: var(--accent);
   font-size: 13px;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -104,9 +104,9 @@ h2 {
   background: var(--bg-2); border: 1px solid var(--line); padding: 22px;
   text-decoration: none; display: block;
 }
-.card h3 { margin: 0 0 8px; font-size: 22px; font-family: "Barlow Condensed", sans-serif; }
+.card h3 { margin: 0 0 8px; font-size: 22px; font-family: "Libre Franklin", sans-serif; }
 .card p { margin: 0; color: var(--muted); }
-.meta { color: var(--red); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+.meta { color: var(--accent); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
 
 .scale { display: grid; gap: 10px; }
 .scale row, .letter {
@@ -114,7 +114,7 @@ h2 {
   border-bottom: 1px solid var(--line); padding: 12px 0;
 }
 .letter b {
-  color: var(--red); font-family: "Barlow Condensed", sans-serif; font-size: 28px; line-height: 1;
+  color: var(--accent); font-family: "Libre Franklin", sans-serif; font-size: 28px; line-height: 1;
 }
 .letter h3 { margin: 0 0 4px; font-size: 18px; }
 .letter p { margin: 0; color: var(--muted); }
@@ -132,8 +132,8 @@ input[type="number"] {
   border: 1px solid var(--line); padding: 10px 12px; font-size: 18px;
 }
 .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.result { border-top: 2px solid var(--red); padding-top: 8px; }
-.result b { display: block; font-size: 28px; font-family: "Barlow Condensed", sans-serif; }
+.result { border-top: 2px solid var(--accent); padding-top: 8px; }
+.result b { display: block; font-size: 28px; font-family: "Libre Franklin", sans-serif; }
 .cite { font-size: 13px; color: var(--muted); margin-top: 16px; }
 
 .box {
@@ -144,7 +144,7 @@ input[type="number"] {
 .box h3 {
   margin: 0 0 8px;
   font-size: 22px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
 }
 .box p { margin: 0 0 10px; color: var(--muted); }
 .box p:last-child { margin-bottom: 0; }
@@ -166,7 +166,7 @@ input[type="number"] {
 }
 .diagram .d-head .meta { margin: 0 0 4px; }
 .diagram .d-head h3 {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 22px;
   margin: 0;
 }
@@ -177,7 +177,7 @@ input[type="number"] {
 }
 .diagram .d-col:last-child { border-right: none; }
 .diagram .d-col h4 {
-  color: var(--red);
+  color: var(--accent);
   font-size: 12px;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -193,9 +193,9 @@ input[type="number"] {
 .diagram .d-step:last-child { border-right: none; }
 .diagram .d-step b {
   display: block;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 20px;
-  color: var(--red);
+  color: var(--accent);
   margin: 0 0 6px;
 }
 .diagram .d-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
@@ -209,7 +209,7 @@ input[type="number"] {
 }
 .diagram .d-row:last-child { border-bottom: none; }
 .diagram .d-row strong {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 18px;
 }
 .diagram .d-row p { margin: 0; color: var(--muted); }
@@ -220,7 +220,7 @@ input[type="number"] {
 }
 .diagram .d-box:last-child { border-right: none; }
 .diagram .d-box h4 {
-  color: var(--red);
+  color: var(--accent);
   font-size: 12px;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -261,7 +261,7 @@ input[type="number"] {
   justify-content: center;
   text-align: center;
   padding: 12px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 16px;
   line-height: 1.15;
   letter-spacing: .04em;
@@ -275,8 +275,8 @@ input[type="number"] {
 }
 /* Designed cover tiles for books page entries without a real cover. Same box as a cover. */
 .books .cover-tile {
-  --tile-accent: var(--red);
-  --tile-ink: #ff6b4a;
+  --tile-accent: var(--accent);
+  --tile-ink: #6F9BC9;
   position: relative;
   flex-direction: column;
   gap: 10px;
@@ -285,7 +285,7 @@ input[type="number"] {
   background:
     radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--tile-accent) 22%, transparent), transparent 70%),
     linear-gradient(180deg, #26262d 0%, #17171b 100%);
-  border: 1px solid #0b0b0d;
+  border: 1px solid #161616;
   border-top: 6px solid var(--tile-accent);
   box-shadow: 2px 6px 16px rgba(20, 20, 20, 0.14);
 }
@@ -296,7 +296,7 @@ input[type="number"] {
   border: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
-.books .cover-tile-method { --tile-accent: #fbbf24; --tile-ink: #fbbf24; }
+.books .cover-tile-method { --tile-accent: #D9B65A; --tile-ink: #D9B65A; }
 .books .cover-tile-mark {
   display: block;
   width: 112px;
@@ -317,7 +317,7 @@ input[type="number"] {
   display: block;
   padding-top: 9px;
   border-top: 2px solid var(--tile-accent);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -339,7 +339,7 @@ input[type="number"] {
 }
 .principles h3 {
   margin: 0 0 10px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Franklin", sans-serif;
   font-size: 22px;
 }
 .principles ol {
