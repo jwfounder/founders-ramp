@@ -17,6 +17,15 @@
       "poster": "/assets/people-are-saying/ep2-cover.webp",
       "width": 1080,
       "height": 1350
+    },
+    {
+      "number": 3,
+      "title": "People Are Saying, Episode 3: “It's time to hire our first salesperson.”",
+      "video": "/assets/people-are-saying/ep3-4x5.mp4",
+      "captions": "",
+      "poster": "/assets/people-are-saying/ep3-cover.webp",
+      "width": 1080,
+      "height": 1350
     }
   ]
 }

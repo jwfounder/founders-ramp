@@ -69,3 +69,119 @@ body.page-services .cards.offerings .card:nth-child(3n+3){background:var(--tint-
 .kicker::before,body.page-home .kicker::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:18px;height:4px;background:linear-gradient(to right,#2F5D8A 0 33.333%,#8A6D1F 33.333% 66.666%,#9B2F2F 66.666% 100%)}
 nav a:hover,nav a[aria-current="page"]{color:var(--blue);text-decoration-color:var(--blue)}
 .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* v2 books card grid (Books We Love / books index) */
+.books-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:32px 24px;
+  margin:8px 0 8px;
+}
+.book-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  text-decoration:none;
+  color:inherit;
+  background:transparent;
+}
+.book-card .cover,
+.book-card .cover-fallback{
+  width:100%;
+  height:auto;
+  aspect-ratio:2/3;
+  object-fit:contain;
+  object-position:center bottom;
+  background:#fff;
+  border:1px solid var(--line,#D8D3C8);
+  box-shadow:none;
+  display:block;
+}
+.book-card .cover-fallback{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:16px 12px;
+  background:#161616;
+  color:#FAF8F3;
+}
+.book-card .box-copy{padding:14px 0 0}
+.book-card h3{
+  margin:0 0 4px;
+  font-family:var(--head,"Libre Franklin"),sans-serif;
+  font-weight:800;
+  font-size:18px;
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.book-card .meta{margin:0 0 8px;font-size:13px;line-height:1.35;color:var(--muted,#5A5A5A)}
+.book-card .box-copy>p:not(.meta){margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--ink,#161616)}
+.book-card .box-copy .meta:last-child{margin:0}
+.books-band{background:transparent;border:0;border-radius:0;padding:0;margin:28px 0 8px}
+.lesson-list{display:flex;flex-direction:column;gap:40px;margin-top:56px}
+.lesson-item{
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  padding-top:24px;
+  border-top:1px solid var(--line,#D8D3C8);
+}
+.lesson-item .cover,
+.lesson-item .cover-fallback{
+  width:120px;
+  height:180px;
+  object-fit:contain;
+  object-position:top;
+  background:#fff;
+  border:1px solid var(--line,#D8D3C8);
+}
+.lesson-item .cover-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;background:#161616;color:#FAF8F3}
+.lesson-item h2,.lesson-item h3{margin:0 0 10px}
+@media (max-width:1100px){
+  .books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:800px){
+  .books-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .books-grid{grid-template-columns:1fr;max-width:320px}
+  .lesson-item{grid-template-columns:80px minmax(0,1fr);gap:16px}
+  .lesson-item .cover,.lesson-item .cover-fallback{width:80px;height:120px}
+}
+.book-card .cover-tile,
+.lesson-item .cover-tile{
+  --tile-accent:#8A6D1F;
+  position:relative;
+  gap:8px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#26262d 0%,#17171b 100%);
+  border:1px solid #161616;
+  border-top:6px solid var(--tile-accent);
+  color:#FAF8F3;
+}
+.book-card .cover-tile-big,
+.lesson-item .cover-tile-big{
+  display:block;
+  font-family:var(--head,"Libre Franklin"),sans-serif;
+  font-weight:800;
+  font-size:28px;
+  line-height:1;
+  letter-spacing:.02em;
+  color:#fff;
+}
+.book-card .cover-tile-small,
+.lesson-item .cover-tile-small{
+  display:block;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:2px solid var(--tile-accent);
+  font-family:Inter,sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#C4A04A;
+}

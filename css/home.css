@@ -67,13 +67,20 @@ body.page-home .picker-list{list-style:none;margin:0;padding:0;display:grid;grid
 body.page-home .picker-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);text-decoration:none;font-weight:600;font-size:16px;line-height:1.35}
 body.page-home .picker-list a:hover{border-color:var(--accent)}
 body.page-home .picker-list i{font-style:normal;color:var(--accent)}
-body.page-home .form-grid,body.page-home .close-grid{display:grid;grid-template-columns:3fr 2fr;gap:56px;align-items:center}
-body.page-home .lead-form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end;margin-top:20px}
+body.page-home .form-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.75fr);gap:64px;align-items:start}
+body.page-home .close-grid{display:grid;grid-template-columns:3fr 2fr;gap:56px;align-items:center}
+body.page-home .home-form .form-grid>div>.kicker{margin:0 0 12px}
+body.page-home .home-form h2{margin:0 0 14px}
+body.page-home .home-form .form-grid>div>.sub{margin:0;max-width:40rem;font-size:17px;line-height:1.5;color:var(--muted)}
+body.page-home .lead-form{display:flex;flex-direction:column;gap:18px;margin-top:28px;max-width:40rem}
 body.page-home .lead-form[hidden]{display:none}
-body.page-home .lead-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
-body.page-home .lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:0;width:100%}
-body.page-home .lead-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
-body.page-home .lead-form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 22px}
+body.page-home .lead-form label{display:grid;gap:8px;font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
+body.page-home .lead-form input,body.page-home .lead-form select,body.page-home .lead-form textarea{font:inherit;font-size:16px;line-height:1.4;color:var(--ink);padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:0;width:100%;max-width:100%}
+body.page-home .lead-form textarea{min-height:7.5rem;resize:vertical}
+body.page-home .lead-form input:focus,body.page-home .lead-form select:focus,body.page-home .lead-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+body.page-home .lead-form input[type=hidden],body.page-home .lead-form input[name=website]{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+body.page-home .lead-form .btn{border:0;cursor:pointer;align-self:flex-start;white-space:nowrap;margin-top:4px;padding:16px 28px}
+body.page-home .home-form .form-grid>div>.sub:last-of-type,body.page-home .home-form form+.sub{margin-top:16px}
 body.page-home .proof-side{border-left:1px solid var(--line);padding-left:40px}
 body.page-home .proof-side blockquote{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--accent)}
 body.page-home .proof-side p{margin:0 0 6px;font-size:var(--fs-quote);color:#393939}
