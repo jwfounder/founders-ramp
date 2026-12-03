@@ -58,7 +58,7 @@ body.page-essay:has(article.payback) header.chrome::after {
   display: block;
   height: 8px;
   width: 100%;
-  background: linear-gradient(90deg, #D9B65A 0%, #B8913A 55%, #8A6D1F 100%);
+  background: linear-gradient(to right,#2F5D8A 0 33.333%,#8A6D1F 33.333% 66.666%,#9B2F2F 66.666% 100%);
 }
 .books-band {
   background: #F1ECE0;

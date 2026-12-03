@@ -49,3 +49,23 @@ nav a{font-size:12px;letter-spacing:.05em}
 .brand img{height:36px}
 nav{gap:8px 14px;flex-wrap:nowrap}
 @media (max-width:1000px){nav{flex-wrap:wrap}}
+
+/* v2-tricolor */
+:root{--blue:#2F5D8A;--gold:#8A6D1F;--crimson:#9B2F2F;--tint-blue:#E6EEF7;--tint-gold:#F1ECE0;--tint-crimson:#F8E6E4}
+/* Tricolor rule under the ink masthead, same three hexes as the mark (and as The Country). */
+header.chrome{border-bottom:3px solid var(--ink);box-shadow:none}
+header.chrome::after{content:"";display:block;height:4px;width:100%;background:linear-gradient(to right,#2F5D8A 0 33.333%,#8A6D1F 33.333% 66.666%,#9B2F2F 66.666% 100%)}
+footer{border-top:3px solid var(--ink);box-shadow:0 -4px 0 0 transparent}
+footer::before{content:"";display:block;height:4px;width:100%;background:linear-gradient(to right,#2F5D8A 0 33.333%,#8A6D1F 33.333% 66.666%,#9B2F2F 66.666% 100%);margin-bottom:0}
+/* Cards and tiles cycle the three accents, the way TC colors its three columns. */
+.cards .card:nth-child(3n+1),.news-grid .card:nth-child(3n+1),.wins .win:nth-child(3n+1){border-top-color:var(--blue)}
+.cards .card:nth-child(3n+2),.news-grid .card:nth-child(3n+2),.wins .win:nth-child(3n+2){border-top-color:var(--gold)}
+.cards .card:nth-child(3n+3),.news-grid .card:nth-child(3n+3),.wins .win:nth-child(3n+3){border-top-color:var(--crimson)}
+body.page-services .cards.offerings .card:nth-child(3n+1){background:var(--tint-gold);border-top-color:var(--gold)}
+body.page-services .cards.offerings .card:nth-child(3n+2){background:var(--tint-blue);border-top-color:var(--blue)}
+body.page-services .cards.offerings .card:nth-child(3n+3){background:var(--tint-crimson);border-top-color:var(--crimson)}
+/* Kicker tick: three-color sliver, then the label in ink. */
+.kicker,body.page-home .kicker{position:relative;padding-left:28px;color:var(--ink)}
+.kicker::before,body.page-home .kicker::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:18px;height:4px;background:linear-gradient(to right,#2F5D8A 0 33.333%,#8A6D1F 33.333% 66.666%,#9B2F2F 66.666% 100%)}
+nav a:hover,nav a[aria-current="page"]{color:var(--blue);text-decoration-color:var(--blue)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
