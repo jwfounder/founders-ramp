@@ -26,6 +26,15 @@
       "poster": "/assets/people-are-saying/ep3-cover.webp",
       "width": 1080,
       "height": 1350
+    },
+    {
+      "number": 4,
+      "title": "People Are Saying, Episode 4: “We're an AI company. We've got AI in the product.”",
+      "video": "/assets/people-are-saying/ep4-4x5.mp4",
+      "captions": "",
+      "poster": "/assets/people-are-saying/ep4-cover.webp",
+      "width": 1080,
+      "height": 1350
     }
   ]
 }
