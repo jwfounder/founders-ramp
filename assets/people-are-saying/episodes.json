@@ -35,6 +35,15 @@
       "poster": "/assets/people-are-saying/ep4-cover.webp",
       "width": 1080,
       "height": 1350
+    },
+    {
+      "number": 5,
+      "title": "People Are Saying, Episode 5: “Just hire a VP of Sales.”",
+      "video": "/assets/people-are-saying/ep5-4x5.mp4",
+      "captions": "",
+      "poster": "/assets/people-are-saying/ep5-cover.webp",
+      "width": 1080,
+      "height": 1350
     }
   ]
 }
