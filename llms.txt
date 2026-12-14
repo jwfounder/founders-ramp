@@ -47,7 +47,7 @@ Contact: jw@foundersramp.net
 - [Books](https://www.foundersramp.net/approach/books/): The books under the work
 - [Lessons from the books](https://www.foundersramp.net/approach/books/lessons): What to do on Monday
 
-## Writings
+## Blog
 - [Repeatable Forecast: 5 Green Fields](https://www.foundersramp.net/writings/five-green-fields): Crushing your forecast is awesome. It also means you need to get better at forecasting.
 - [There is no transition out of sales as a founder](https://www.foundersramp.net/writings/no-transition): The roles change. One founder stays the steward of revenue
 - [Are you hawking your shiny object?](https://www.foundersramp.net/writings/shiny-object): A calendar hold is not a deal
@@ -62,5 +62,5 @@ Contact: jw@foundersramp.net
 - [One person loved the demo. The company never decided.](https://www.foundersramp.net/writings/one-person-loved-the-demo): Name the economic buyer, the champion, and who is hurt if this slips
 - [We already use something for that.](https://www.foundersramp.net/writings/we-already-use-something): Ask what happens after the data leaves that system
 - [Demo like a builder, not a tour guide](https://www.foundersramp.net/writings/demo-like-a-builder): Show the problem discovery surfaced, check in every five minutes, prove it with something real, and leave ten minutes to agree where to start
-- [Writings FAQ](https://www.foundersramp.net/writings/faq/): Field notes on founder-led sales. Each piece takes one problem founders hit when they start selling and gives a straight answer.
+- [Blog FAQ](https://www.foundersramp.net/writings/faq/): Field notes on founder-led sales. Each piece takes one problem founders hit when they start selling and gives a straight answer.
 - [Newsroom](https://www.foundersramp.net/briefing/): What operators are sharing
