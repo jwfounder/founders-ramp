@@ -1,5 +1,6 @@
 import { pilotQAReason } from "./pilot-analytics.js";
 import { firstSellerSignup, handleUnsubscribe, drainRetries, retryDelayMs, notifyCapture } from "./email/resend.js";
+import { kitSignup } from "./email/kit.js";
 const REB2B =
   '<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("Z6PVLHZZK96R");</script>';
 
@@ -155,8 +156,38 @@ class DropScript {
 class HeadInjector {
   constructor(qa = false) { this.qa = qa; }
   element(element) {
+    element.append('<link href="/css/signup.css?v=nl1" rel="stylesheet"/>', { html: true });
     if (this.qa) return;
     element.append('<link rel="preconnect" href="https://ddwl4m2hdecbv.cloudfront.net">' + REB2B + '<script src="/js/ev.js?v=fr7-20261107" defer></script>', { html: true });
+  }
+}
+
+// Compact newsletter form in the shared footer. Posts to /api/lead with source=newsletter.
+// js/signup.js fills utm_*, ref, page and rh from the current URL.
+const FOOTER_SIGNUP =
+  '<div class="nl-foot" data-nl-status>' +
+  '<p class="nl-foot-label">Newsletter</p>' +
+  '<form action="/api/lead" class="nl-form nl-form-compact" method="post">' +
+  '<label>Work email<input autocomplete="email" name="email" placeholder="you@company.com" required type="email"/></label>' +
+  '<input aria-hidden="true" autocomplete="off" name="website" tabindex="-1" type="text"/>' +
+  '<input name="source" type="hidden" value="newsletter"/>' +
+  '<input name="page" type="hidden" value="footer"/>' +
+  '<input name="ref" type="hidden" value=""/>' +
+  '<input name="rh" type="hidden" value=""/>' +
+  '<button class="btn" type="submit">Sign me up</button>' +
+  '</form>' +
+  '<p class="nl-fine">Unsubscribe any time. <a href="/privacy/">Privacy</a></p>' +
+  '</div>';
+
+class FooterSignup {
+  element(element) {
+    element.append(FOOTER_SIGNUP, { html: true });
+  }
+}
+
+class SignupScript {
+  element(element) {
+    element.append('<script src="/js/signup.js?v=nl1" defer></script>', { html: true });
   }
 }
 
@@ -417,49 +448,89 @@ function clipKeepLines(v, n) {
 }
 const EMAIL_OK = /^[^\s<>"`(),;:\\\[\]|@\u0000-\u001f\u007f\u200b-\u200d\u2060\ufeff]+@(?:[a-z0-9-]+\.)+(?:[a-z]{2,}|xn--[a-z0-9-]{2,})$/i;
 
+function leadReferer(request) {
+  try { return new URL(request.headers.get("referer") || ""); } catch { return null; }
+}
+
+function leadPath(request) {
+  const u = leadReferer(request);
+  if (u && u.origin === SITE_ORIGIN) return u.pathname || "/";
+  return "/";
+}
+
+// Form fields win when js/signup.js copied the current URL; otherwise keep the existing Referer query capture.
+function utmFromLead(form, refererSearch) {
+  const fromForm = {};
+  for (const k of UTM_KEYS) {
+    const v = clip(form.get(k), 100);
+    if (v) fromForm[k] = v;
+  }
+  return Object.keys(fromForm).length ? fromForm : utmFrom(refererSearch);
+}
+
+function leadRedirect(source, page, ok, request) {
+  if (source === "first_seller") {
+    const fsPage = page === "briefing" ? "/briefing/" : "/";
+    return fsPage + "?fs=" + (ok ? "1" : "0") + "#fs-h";
+  }
+  if (source === "kit") return ok ? "/kit/thanks/" : "/kit/?sent=0";
+  if (source === "newsletter") {
+    let path = leadPath(request);
+    if (page === "briefing") path = "/briefing/";
+    if (page === "kit") path = "/kit/";
+    if (!path.endsWith("/") && !path.endsWith(".html")) path += "/";
+    return path + "?nl=" + (ok ? "1" : "0") + "#nl-h";
+  }
+  return "/?sent=" + (ok ? "1" : "0") + "#form-h";
+}
+
 async function handleLead(request, env, ctx) {
-  let fsPage = "";
-  const back = (ok) => new Response(null, { status: 303, headers: { location: SITE_ORIGIN + (fsPage ? fsPage + "?fs=" + (ok ? "1" : "0") + "#fs-h" : "/?sent=" + (ok ? "1" : "0") + "#form-h"), ...NO_STORE } });
+  const back = (ok, source = "", page = "") => new Response(null, { status: 303, headers: { location: SITE_ORIGIN + leadRedirect(source, page, ok, request), ...NO_STORE } });
   if (!sameSite(request)) return back(false);
   let f;
   try { f = await request.formData(); } catch { return back(false); }
-  if (clip(f.get("source"), 40) === "first_seller") fsPage = clip(f.get("page"), 40) === "briefing" ? "/briefing/" : "/";
-  if (clip(f.get("website"), 200)) return back(true); // honeypot: bots fill it, people never see it
+  const source = clip(f.get("source"), 40) || "site_form";
+  const page = clip(f.get("page"), 40);
+  if (clip(f.get("website"), 200)) return back(true, source, page); // honeypot: bots fill it, people never see it
   const email = clip(f.get("email"), 200).toLowerCase();
-  if (!EMAIL_OK.test(email)) return back(false);
-  const isDR = clip(f.get("source"), 40) === "deal_read";
+  if (!EMAIL_OK.test(email)) return back(false, source, page);
+  const isDR = source === "deal_read";
   let drMotion = "";
   if (isDR) {
     const vals = {};
     for (const [k, , n, multi, req] of DR_FIELDS) {
       vals[k] = multi ? clipKeepLines(f.get(k), n) : clip(f.get(k), n);
-      if (req && !vals[k]) return back(false);
+      if (req && !vals[k]) return back(false, source, page);
     }
-    if (!DR_STAGES.includes(vals.dr_stage)) return back(false);
+    if (!DR_STAGES.includes(vals.dr_stage)) return back(false, source, page);
     drMotion = DR_FIELDS.map(([k, l]) => `${l}: ${vals[k] || "-"}`).join("\n").slice(0, 2000);
   }
-  let ref = "";
-  try { ref = new URL(request.headers.get("referer") || "").search; } catch {}
+  const refererUrl = leadReferer(request);
+  const refQs = refererUrl ? refererUrl.search : "";
   const data = {
     email,
     motion: isDR ? drMotion : clip(f.get("motion"), 2000),
-    source: clip(f.get("source"), 40) || "site_form",
-    page: clip(f.get("page"), 40),
-    utm: utmFrom(ref),
-    ref: refFrom(f.get("ref"), ref),
+    source,
+    page,
+    utm: utmFromLead(f, refQs),
+    ref: refFrom(f.get("ref"), refQs),
     referrer_host: hostFrom(f.get("rh")),
     country: clip(request.cf && request.cf.country, 4),
   };
   try {
     const r = await store(env).fetch("https://fr-store/add", { method: "POST", body: JSON.stringify({ kind: "lead", data }) });
     const j = r.ok ? await r.json().catch(() => ({})) : {};
-    if (!j.ok) return back(false);
+    if (!j.ok) return back(false, source, page);
   } catch {
-    return back(false);
+    return back(false, source, page);
   }
   // First Seller: add to the Resend list and send the welcome after the lead is stored; the redirect never waits on it.
   if (data.source === "first_seller" && ctx) ctx.waitUntil(firstSellerSignup(env, email));
-  return back(true);
+  // Kit list sync is env-gated. Unset KIT_API_KEY is a no-op; Kit errors never fail the stored signup.
+  const kitReferrer = refererUrl && refererUrl.origin === SITE_ORIGIN ? refererUrl.toString() : "";
+  const kit = kitSignup(env, data, { referrer: kitReferrer }).catch(() => {});
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(kit); else await kit;
+  return back(true, source, page);
 }
 
 
@@ -646,6 +717,8 @@ async function handle(request, env, ctx, qa = false) {
     return new HTMLRewriter()
       .on('script[src*="js/gate.js"]', new DropScript())
       .on("head", new HeadInjector(qa))
+      .on("footer .wrap", new FooterSignup())
+      .on("body", new SignupScript())
       .transform(response);
 }
 
