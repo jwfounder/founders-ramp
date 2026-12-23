@@ -57,6 +57,13 @@
     }
   } catch (e) {}
 
+  // Put the message straight after the form it belongs to, so it sits in the content column where the form is.
+  function placeNote(box, note) {
+    var form = box.querySelector("form.nl-form");
+    if (form && form.parentNode) form.parentNode.insertBefore(note, form.nextSibling);
+    else (box.querySelector(".wrap") || box).appendChild(note);
+  }
+
   var nl = /[?&]nl=([01])/.exec(location.search);
   if (nl) {
     // Briefing has two newsletter forms (section and footer); show the result on the one that was sent.
@@ -67,7 +74,7 @@
       p.className = "nl-note";
       p.setAttribute("role", "status");
       p.textContent = nl[1] === "1" ? "Thanks." : "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
-      box.appendChild(p);
+      placeNote(box, p);
       if (nl[1] === "1") {
         var f = box.querySelector("form");
         if (f) f.hidden = true;
@@ -83,7 +90,7 @@
       err.className = "nl-note";
       err.setAttribute("role", "status");
       err.textContent = "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
-      kitBox.appendChild(err);
+      placeNote(kitBox, err);
     }
   }
 })();

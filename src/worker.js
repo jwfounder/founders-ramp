@@ -181,7 +181,9 @@ const FOOTER_SIGNUP =
   '</div>';
 
 class FooterSignup {
+  constructor(skip = false) { this.skip = skip; }
   element(element) {
+    if (this.skip) return;
     element.append(FOOTER_SIGNUP, { html: true });
   }
 }
@@ -723,7 +725,7 @@ async function handle(request, env, ctx, qa = false) {
     return new HTMLRewriter()
       .on('script[src*="js/gate.js"]', new DropScript())
       .on("head", new HeadInjector(qa))
-      .on("footer .wrap", new FooterSignup())
+      .on("footer .wrap", new FooterSignup(path === "/briefing" || path.startsWith("/briefing/")))
       .on("body", new SignupScript())
       .transform(response);
 }
