@@ -6,6 +6,7 @@
 .nl-form input[type=email]{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:0;width:100%}
 .nl-form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 22px}
 .nl-form input[type=hidden],.nl-form input[name=website]{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.nl-form[hidden]{display:none!important}
 .nl-note,.nl-fine{margin:12px 0 0;color:var(--muted);font-size:14px}
 .nl-foot{flex:1 1 100%;margin:8px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
 .nl-foot-label{margin:0 0 8px;font-family:var(--head);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--ink)}

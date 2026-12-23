@@ -62,7 +62,7 @@ test("newsletter form fields supply UTM when present", async () => {
     email: "a@acme.com", source: "newsletter", page: "home",
     utm_source: "x", utm_medium: "social", utm_campaign: "signup-cta-wk", utm_content: "reply", ref: "partner-one",
   }, { referer: "https://www.foundersramp.net/" });
-  assert.equal(loc, "https://www.foundersramp.net/?nl=1#nl-h");
+  assert.equal(loc, "https://www.foundersramp.net/?nl=1#nl-foot"); // footer signup lands on the footer form
   assert.equal(lead.data.utm.utm_source, "x");
   assert.equal(lead.data.utm.utm_content, "reply");
   assert.equal(lead.data.ref, "partner-one");
@@ -82,7 +82,7 @@ test("kit signup stores source=kit and redirects to /kit/thanks/", async () => {
 
 test("kit invalid email returns to /kit/?sent=0 and stores nothing", async () => {
   const { loc, env } = await postLead({ email: "not-an-email", source: "kit", page: "kit" }, { referer: "https://www.foundersramp.net/kit/" });
-  assert.equal(loc, "https://www.foundersramp.net/kit/?sent=0");
+  assert.equal(loc, "https://www.foundersramp.net/kit/?sent=0#kit-signup"); // land on the form so the error is on screen
   assert.equal(env.added.length, 0);
 });
 
@@ -233,7 +233,7 @@ test("briefing and kit pages post to /api/lead with the planned sources", () => 
   assert.ok(briefing.includes('name="page" type="hidden" value="briefing"'));
   const kit = readFileSync(join(root, "kit/index.html"), "utf8");
   assert.ok(kit.includes('value="kit"'));
-  assert.ok(kit.includes("Send me the kit"));
+  assert.ok(kit.includes("Sign me up")); // button no longer promises delivery of unreviewed templates
   assert.ok(kit.includes("The first-sales-hire kit"));
   const thanks = readFileSync(join(root, "kit/thanks/index.html"), "utf8");
   assert.ok(thanks.includes("noindex"));

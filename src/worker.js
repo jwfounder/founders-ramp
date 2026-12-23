@@ -165,7 +165,7 @@ class HeadInjector {
 // Compact newsletter form in the shared footer. Posts to /api/lead with source=newsletter.
 // js/signup.js fills utm_*, ref, page and rh from the current URL.
 const FOOTER_SIGNUP =
-  '<div class="nl-foot" data-nl-status>' +
+  '<div class="nl-foot" id="nl-foot" data-nl-status>' +
   '<p class="nl-foot-label">Newsletter</p>' +
   '<form action="/api/lead" class="nl-form nl-form-compact" method="post">' +
   '<label>Work email<input autocomplete="email" name="email" placeholder="you@company.com" required type="email"/></label>' +
@@ -174,6 +174,7 @@ const FOOTER_SIGNUP =
   '<input name="page" type="hidden" value="footer"/>' +
   '<input name="ref" type="hidden" value=""/>' +
   '<input name="rh" type="hidden" value=""/>' +
+  '<input name="nl_from" type="hidden" value="footer"/>' +
   '<button class="btn" type="submit">Sign me up</button>' +
   '</form>' +
   '<p class="nl-fine">Unsubscribe any time. <a href="/privacy/">Privacy</a></p>' +
@@ -468,27 +469,32 @@ function utmFromLead(form, refererSearch) {
   return Object.keys(fromForm).length ? fromForm : utmFrom(refererSearch);
 }
 
-function leadRedirect(source, page, ok, request) {
+function leadRedirect(source, page, ok, request, fromFooter = false) {
   if (source === "first_seller") {
     const fsPage = page === "briefing" ? "/briefing/" : "/";
     return fsPage + "?fs=" + (ok ? "1" : "0") + "#fs-h";
   }
-  if (source === "kit") return ok ? "/kit/thanks/" : "/kit/?sent=0";
+  if (source === "kit") return ok ? "/kit/thanks/" : "/kit/?sent=0#kit-signup";
   if (source === "newsletter") {
     let path = leadPath(request);
     if (page === "briefing") path = "/briefing/";
     if (page === "kit") path = "/kit/";
     if (!path.endsWith("/") && !path.endsWith(".html")) path += "/";
-    return path + "?nl=" + (ok ? "1" : "0") + "#nl-h";
+    // Footer signups land on the footer form; the briefing section keeps #nl-h.
+    // nl_from=footer marks the footer form; signup.js rewrites its page field to the page name, so page alone can't tell them apart.
+    const anchor = page === "briefing" && !fromFooter ? "#nl-h" : "#nl-foot";
+    return path + "?nl=" + (ok ? "1" : "0") + anchor;
   }
   return "/?sent=" + (ok ? "1" : "0") + "#form-h";
 }
 
 async function handleLead(request, env, ctx) {
-  const back = (ok, source = "", page = "") => new Response(null, { status: 303, headers: { location: SITE_ORIGIN + leadRedirect(source, page, ok, request), ...NO_STORE } });
+  let fromFooter = false;
+  const back = (ok, source = "", page = "") => new Response(null, { status: 303, headers: { location: SITE_ORIGIN + leadRedirect(source, page, ok, request, fromFooter), ...NO_STORE } });
   if (!sameSite(request)) return back(false);
   let f;
   try { f = await request.formData(); } catch { return back(false); }
+  fromFooter = clip(f.get("nl_from"), 10) === "footer";
   const source = clip(f.get("source"), 40) || "site_form";
   const page = clip(f.get("page"), 40);
   if (clip(f.get("website"), 200)) return back(true, source, page); // honeypot: bots fill it, people never see it

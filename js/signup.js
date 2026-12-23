@@ -59,7 +59,9 @@
 
   var nl = /[?&]nl=([01])/.exec(location.search);
   if (nl) {
-    var box = document.querySelector("[data-nl-status]") || document.querySelector(".nl-signup") || document.querySelector(".nl-foot");
+    // Briefing has two newsletter forms (section and footer); show the result on the one that was sent.
+    var box = (location.hash === "#nl-foot" && document.getElementById("nl-foot")) ||
+      document.querySelector("[data-nl-status]") || document.querySelector(".nl-signup") || document.querySelector(".nl-foot");
     if (box) {
       var p = document.createElement("p");
       p.className = "nl-note";

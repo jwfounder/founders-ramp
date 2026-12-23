@@ -37,7 +37,6 @@ Contact: jw@foundersramp.net
 ## Tools
 - [First hire payback calculator](https://www.foundersramp.net/tools/first-hire-payback/): The month your first sales hire pays back what they cost, on closed revenue (gross profit) and on cash collected
 - [First Sales Hire Tracker](https://www.foundersramp.net/tracker/): Startups that posted their first sales job
-- [The first-sales-hire kit](https://www.foundersramp.net/kit/): For enterprise software founders who still close every deal themselves and are getting ready to hire their first seller
 
 ## Approach
 - [Self and team](https://www.foundersramp.net/approach/self-team/): You still own it. Then someone else does.
