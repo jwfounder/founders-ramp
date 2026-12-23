@@ -24,6 +24,11 @@ CAPTURE_NOTIFY = "on"
 # First Seller welcome stays off until Skipper's final check. Secrets (wrangler secret put): RESEND_API_KEY, RESEND_AUDIENCE_ID, UNSUB_SECRET
 # (all three required; if the switch is on and one is missing, nothing sends and the Worker logs the missing name).
 FIRST_SELLER_EMAIL = "on"
+# Kit list sync stays off until KIT_API_KEY is set as a Worker secret (`wrangler secret put KIT_API_KEY`).
+# Optional vars/secrets after the Kit account exists: KIT_FORM_ID, KIT_TAG_ID, KIT_TAG_NEWSLETTER, KIT_TAG_KIT,
+# KIT_TAG_FIRST_SELLER, KIT_TAG_UTM_LINKEDIN, KIT_TAG_UTM_X, KIT_TAG_UTM_SEARCH, KIT_TAG_UTM_TOOLS,
+# KIT_TAG_UTM_PARTNERS, KIT_TAG_UTM_NEWSLETTER. Custom field keys default to source, utm_source, utm_medium,
+# utm_campaign, utm_content, utm_term, page, ref (override with KIT_FIELD_*). Unset KIT_API_KEY = signup still stores.
 
 # Every 30 min: retry First Seller welcomes skipped at the daily cap or on a Resend 429/5xx (no-op while FIRST_SELLER_EMAIL is off).
 [triggers]

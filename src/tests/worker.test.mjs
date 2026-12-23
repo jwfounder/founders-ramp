@@ -508,8 +508,11 @@ test("HTML QA responses omit first-party/reb2b injection while human HTML keeps 
     for (const qa of [false,true]) {
       appended=[];const env=makeEnv();env.ASSETS.fetch=async()=>new Response('<html><head></head><body>Content</body></html>',{headers:{'content-type':'text/html'}});
       const res=await worker.fetch(new Request('https://www.foundersramp.net/',{headers:{'user-agent':BROWSER,...(qa?{'x-fr-qa':'1'}:{})}}),env);
-      assert.equal(res.status,200);assert.equal(appended.length,qa?0:1);
-      if(!qa)assert.ok(appended[0].includes('/js/ev.js?v=fr7-20261107'));
+      assert.equal(res.status,200);
+      const joined=appended.join("");
+      assert.ok(joined.includes('/css/signup.css'));
+      if(qa){assert.ok(!joined.includes('/js/ev.js'));assert.ok(!/reb2b/i.test(joined));}
+      else assert.ok(joined.includes('/js/ev.js?v=fr7-20261107'));
     }
   } finally {globalThis.HTMLRewriter=original;}
 });
