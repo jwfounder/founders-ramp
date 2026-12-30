@@ -54,7 +54,9 @@ export function kitSubscriberPayload(data, env = {}) {
   put(fieldKey(env, "KIT_FIELD_UTM_TERM", "utm_term"), data.utm && data.utm.utm_term);
   put(fieldKey(env, "KIT_FIELD_PAGE", "page"), data.page);
   put(fieldKey(env, "KIT_FIELD_REF", "ref"), data.ref);
-  const body = { email_address: data.email, state: "active" };
+  // With a form, create unconfirmed subscribers so the form's double opt-in applies.
+  const state = env && env.KIT_FORM_ID && /^[0-9]+$/.test(String(env.KIT_FORM_ID).trim()) ? "inactive" : "active";
+  const body = { email_address: data.email, state };
   if (Object.keys(fields).length) body.fields = fields;
   return body;
 }
@@ -94,10 +96,18 @@ export async function kitSignup(env, data, opts = {}) {
   try {
     const payload = kitSubscriberPayload(data, env);
     let up = await kitCall(env, "/subscribers", payload);
+    // Creating an inactive subscriber needs the subscribers:unsubscribe permission.
+    // A restricted collection key can still create an active subscriber; Kit says
+    // adding that subscriber to a double opt-in form still sends the confirmation email.
+    if (up.status === 403 && payload.state === "inactive") {
+      console.log("kit: key cannot create inactive subscribers, retrying as active");
+      payload.state = "active";
+      up = await kitCall(env, "/subscribers", payload);
+    }
     // Custom fields must exist on the Kit account. If they do not, still put the email on the list.
     if (!up.ok && payload.fields) {
       console.log("kit: subscriber upsert with fields failed", up.status, "retrying without fields");
-      up = await kitCall(env, "/subscribers", { email_address: data.email, state: "active" });
+      up = await kitCall(env, "/subscribers", { email_address: data.email, state: payload.state });
     }
     if (!up.ok) {
       console.log("kit: subscriber upsert failed", up.status);

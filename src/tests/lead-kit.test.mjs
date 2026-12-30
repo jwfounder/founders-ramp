@@ -245,3 +245,28 @@ test("briefing and kit pages post to /api/lead with the planned sources", () => 
     assert.ok(!/write it down/i.test(html));
   }
 });
+
+for (const restricted of [false, true]) {
+ test("Kit form signup prefers inactive subscribers; restricted key: " + restricted, async () => {
+  const orig = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (u, opts) => {
+   const body = JSON.parse(opts.body);
+   calls.push({ u: String(u), body });
+   if (String(u).endsWith("/v4/subscribers")) {
+    if (restricted && body.state === "inactive") return Response.json({ errors: ["missing scope"] }, { status: 403 });
+    if (body.fields) return Response.json({ errors: ["unknown field"] }, { status: 422 });
+   }
+   return Response.json({ subscriber: { id: 1 } });
+  };
+  try {
+   const r = await kitSignup({ KIT_API_KEY: "k", KIT_FORM_ID: "10364861" }, { email: "pat@example.com", source: "kit", utm: {} });
+   assert.equal(r.ok, true);
+   const states = calls.filter(c => c.u.endsWith("/v4/subscribers")).map(c => c.body.state);
+   assert.deepEqual(states, restricted ? ["inactive", "active", "active"] : ["inactive", "inactive"]);
+   assert.equal(calls.at(-1).u, "https://api.kit.com/v4/forms/10364861/subscribers");
+  } finally {
+   globalThis.fetch = orig;
+  }
+ });
+}
