@@ -1,3 +1,4 @@
+import { isKitFilesPath, serveKitFiles } from "./kit-files.js";
 import { pilotQAReason } from "./pilot-analytics.js";
 import { firstSellerSignup, handleUnsubscribe, drainRetries, retryDelayMs, notifyCapture } from "./email/resend.js";
 import { kitSignup } from "./email/kit.js";
@@ -761,6 +762,11 @@ async function indexNowPing(env) {
 
 export default {
   async fetch(request, env, ctx) {
+    if (isKitFilesPath(new URL(request.url).pathname)) {
+      const out = withSecurityHeaders(await serveKitFiles(request, env), false);
+      out.headers.set("Referrer-Policy", "no-referrer");
+      return out;
+    }
     const qa = !!(await pilotQAReason(request));
     return withSecurityHeaders(await handle(request, env, ctx, qa), qa);
   },

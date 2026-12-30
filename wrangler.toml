@@ -17,6 +17,10 @@ class_name = "FrStore"
 tag = "v1"
 new_sqlite_classes = ["FrStore"]
 
+[[kv_namespaces]]
+binding = "FR_PRIVATE_FILES"
+id = "eb33a7608e6d44aca12e1fc13faca540"
+
 [vars]
 # Capture notices: one email to jw@foundersramp.net per email left in an /api/capture box (own cap, 20 a day). Justin, 5:20 PM ET Nov 2:
 # "Yes, email me a notice for each signup." Ships with the email boxes, never before.
