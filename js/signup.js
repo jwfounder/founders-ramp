@@ -73,7 +73,7 @@
       var p = document.createElement("p");
       p.className = "nl-note";
       p.setAttribute("role", "status");
-      p.textContent = nl[1] === "1" ? "Thanks." : "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
+      p.textContent = nl[1] === "1" ? (/^\/briefing\/?$/.test(location.pathname) ? "Thanks. Check your inbox: confirm your email and the free First-Sales-Hire Kit opens." : "Thanks.") : "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
       placeNote(box, p);
       if (nl[1] === "1") {
         var f = box.querySelector("form");

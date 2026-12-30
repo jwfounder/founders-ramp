@@ -191,7 +191,7 @@ class FooterSignup {
 
 class SignupScript {
   element(element) {
-    element.append('<script src="/js/signup.js?v=nl1" defer></script>', { html: true });
+    element.append('<script src="/js/signup.js?v=nl2" defer></script>', { html: true });
   }
 }
 
