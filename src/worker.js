@@ -191,7 +191,7 @@ class FooterSignup {
 
 class SignupScript {
   element(element) {
-    element.append('<script src="/js/signup.js?v=nl2" defer></script>', { html: true });
+    element.append('<script src="/js/signup.js?v=nl3" defer></script>', { html: true });
   }
 }
 
@@ -472,7 +472,19 @@ function utmFromLead(form, refererSearch) {
   return Object.keys(fromForm).length ? fromForm : utmFrom(refererSearch);
 }
 
+// Inline newsletter cards: each card has its own source, which is stored with the lead and sent to Kit.
+const INLINE_NEWSLETTER_PAGES = {
+  case_study_inline: "/case-studies/ai-enterprise-compliance/",
+  briefing_inline: "/briefing/",
+};
+function inlineUTM(utm, source) {
+  if (!Object.keys(utm).length) return { utm_source: source, utm_medium: "inline", utm_campaign: "fr_weekly", utm_content: source };
+  // Keep every incoming campaign value; add the card placement when the visitor's link has none.
+  return utm.utm_content ? utm : { ...utm, utm_content: source };
+}
+
 function leadRedirect(source, page, ok, request, fromFooter = false) {
+  if (Object.hasOwn(INLINE_NEWSLETTER_PAGES, source)) return INLINE_NEWSLETTER_PAGES[source] + "?nl=" + (ok ? "1" : "0") + "#nl-inline";
   if (source === "first_seller") {
     const fsPage = page === "briefing" ? "/briefing/" : "/";
     return fsPage + "?fs=" + (ok ? "1" : "0") + "#fs-h";
@@ -521,7 +533,7 @@ async function handleLead(request, env, ctx) {
     motion: isDR ? drMotion : clip(f.get("motion"), 2000),
     source,
     page,
-    utm: utmFromLead(f, refQs),
+    utm: Object.hasOwn(INLINE_NEWSLETTER_PAGES, source) ? inlineUTM(utmFromLead(f, refQs), source) : utmFromLead(f, refQs),
     ref: refFrom(f.get("ref"), refQs),
     referrer_host: hostFrom(f.get("rh")),
     country: clip(request.cf && request.cf.country, 4),

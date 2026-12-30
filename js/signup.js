@@ -67,13 +67,14 @@
   var nl = /[?&]nl=([01])/.exec(location.search);
   if (nl) {
     // Briefing has two newsletter forms (section and footer); show the result on the one that was sent.
-    var box = (location.hash === "#nl-foot" && document.getElementById("nl-foot")) ||
+    var box = (location.hash === "#nl-inline" && document.getElementById("nl-inline")) ||
+      (location.hash === "#nl-foot" && document.getElementById("nl-foot")) ||
       document.querySelector("[data-nl-status]") || document.querySelector(".nl-signup") || document.querySelector(".nl-foot");
     if (box) {
       var p = document.createElement("p");
       p.className = "nl-note";
       p.setAttribute("role", "status");
-      p.textContent = nl[1] === "1" ? (/^\/briefing\/?$/.test(location.pathname) ? "Thanks. Check your inbox: confirm your email and the free First-Sales-Hire Kit opens." : "Thanks.") : "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
+      p.textContent = nl[1] === "1" ? ((location.hash === "#nl-inline" || /^\/briefing\/?$/.test(location.pathname)) ? "Thanks. Check your inbox: confirm your email and the free First-Sales-Hire Kit opens." : "Thanks.") : "That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.";
       placeNote(box, p);
       if (nl[1] === "1") {
         var f = box.querySelector("form");

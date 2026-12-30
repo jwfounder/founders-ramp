@@ -145,7 +145,7 @@ test("Kit payload records source and utm_source on the v4 upsert body", () => {
   assert.deepEqual(kitTagIds(data, { KIT_TAG_ID: "11", KIT_TAG_NEWSLETTER: "22", KIT_TAG_UTM_LINKEDIN: "33" }), ["11", "22", "33"]);
   assert.equal(kitReady({}), false);
   assert.equal(kitReady({ KIT_API_KEY: "k" }), true);
-  assert.deepEqual([...KIT_SYNC_SOURCES].sort(), ["first_seller", "kit", "newsletter"]);
+  assert.deepEqual([...KIT_SYNC_SOURCES].sort(), ["briefing_inline", "case_study_inline", "first_seller", "kit", "newsletter"]);
 });
 
 test("Kit enabled: /api/lead upserts the subscriber with X-Kit-Api-Key and source fields", async () => {
@@ -270,3 +270,37 @@ for (const restricted of [false, true]) {
   }
  });
 }
+
+test("inline newsletter cards store distinct attribution, preserve incoming UTMs, and reach Kit", async () => {
+  const cases = [
+    ["case_study_inline", "/case-studies/ai-enterprise-compliance/", "case-studies/ai-enterprise-compliance/index.html"],
+    ["briefing_inline", "/briefing/", "briefing/index.html"],
+  ];
+  for (const [source, path, file] of cases) {
+    assert.ok(readFileSync(join(root, file), "utf8").includes('name="source" type="hidden" value="' + source + '"'));
+    const calls = [];
+    const orig = globalThis.fetch;
+    globalThis.fetch = async (u, o = {}) => {
+      calls.push({ u: String(u), body: o.body ? JSON.parse(o.body) : null });
+      return Response.json({ subscriber: { id: 1 } });
+    };
+    try {
+      const env = makeEnv({ KIT_API_KEY: "test-key", KIT_FORM_ID: "10364861", KIT_TAG_NEWSLETTER: "22" });
+      const direct = await postLead({ email: "pat@acme.io", source, page: "" }, { env, referer: "https://www.foundersramp.net" + path });
+      assert.equal(direct.loc, "https://www.foundersramp.net" + path + "?nl=1#nl-inline");
+      assert.equal(direct.lead.data.source, source);
+      assert.deepEqual(direct.lead.data.utm, { utm_source: source, utm_medium: "inline", utm_campaign: "fr_weekly", utm_content: source });
+      const upsert = calls.find((c) => c.u === "https://api.kit.com/v4/subscribers");
+      assert.equal(upsert.body.fields.source, source);
+      assert.ok(calls.some((c) => c.u === "https://api.kit.com/v4/forms/10364861/subscribers"));
+      assert.ok(calls.some((c) => c.u === "https://api.kit.com/v4/tags/22/subscribers"));
+    } finally { globalThis.fetch = orig; }
+    const incoming = await postLead({ email: "pat@acme.io", source });
+    assert.equal(incoming.lead.data.source, source);
+    assert.deepEqual(incoming.lead.data.utm, { utm_source: "linkedin", utm_medium: "social", utm_campaign: "signup-cta-wk", utm_content: "footer", utm_term: "ae" });
+    const partial = await postLead({ email: "pat@acme.io", source, utm_source: "x" });
+    assert.deepEqual(partial.lead.data.utm, { utm_source: "x", utm_content: source });
+    const bad = await postLead({ email: "bad", source });
+    assert.equal(bad.loc, "https://www.foundersramp.net" + path + "?nl=0#nl-inline");
+  }
+});

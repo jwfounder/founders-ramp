@@ -31,6 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.foundersramp.net/"}, {"@type": "ListItem", "position": 2, "name": "Newsroom", "item": "https://www.foundersramp.net/briefing/"}]}</script>
 <style>.fs-signup{padding:40px 0}.fs-signup [hidden]{display:none!important}.fs-signup .fs-form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;max-width:560px;margin-top:16px}.fs-signup .fs-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.fs-signup .fs-form input{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:0;width:100%}.fs-signup .fs-form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 22px}@media (max-width:640px){.fs-signup .fs-form{grid-template-columns:1fr}.fs-signup .fs-form .btn{width:100%}}</style>
 <link href="/css/brand.css?v=b2" rel="stylesheet"/>
+<link href="/css/inline-signup.css?v=1" rel="stylesheet"/>
 </head>
 <body class="page-newsroom">
 <header class="chrome">
@@ -97,6 +98,24 @@
 <span class="thumb"><img src="../assets/newsroom/2026-12-30-puri-make-me-feel-special.webp" alt="Founders Ramp card: &quot;Make me feel special&quot; Shaan Puri, host of My First Million, on one of the best sentences he read this year. The sign: &quot;Everybody is wearing a sign on their back that says &#x27;make me feel special&#x27;&quot; The rule: &quot;...act accordingly.&quot; Source: Shaan Puri, host of My First Million, on X, Dec 29, 2026." width="720" height="378" loading="lazy" decoding="async"></span>
 <div class="news-body"><span class="news-meta"><span class="news-topic">Buyers and markets</span> <time datetime="2026-12-30">2026-12-30</time></span>
 <h3>Shaan Puri of My First Million: &quot;Everybody is wearing a sign on their back that says &#x27;make me feel special&#x27;, act accordingly.&quot;</h3><p>On December 29, 2026, Shaan Puri, host of My First Million, shared on X what he called &quot;one of the best sentences I read this year.&quot;</p><span class="news-source">My First Million</span></div></a>
+<aside class="nl-inline" id="nl-inline" aria-labelledby="nl-inline-title">
+<div class="nl-inline-main">
+<p class="nl-inline-label">Newsroom · Newsletter</p>
+<h2 id="nl-inline-title">Get the Founders Ramp Weekly and the free First-Sales-Hire Kit</h2>
+<p class="nl-inline-copy">What operators are sharing. We keep them.</p>
+<form action="/api/lead" class="nl-form nl-inline-form" method="post">
+<label>Work email<input autocomplete="email" name="email" placeholder="you@company.com" required type="email"/></label>
+<input aria-hidden="true" autocomplete="off" name="website" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" type="text"/>
+<input name="source" type="hidden" value="briefing_inline"/><input name="page" type="hidden" value="briefing"/><input name="ref" type="hidden" value=""/><input name="rh" type="hidden" value=""/>
+<button class="btn" type="submit">Sign me up</button>
+</form>
+<p class="nl-fine">Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+</div>
+<div class="nl-inline-kit">
+<p class="nl-inline-label">The four templates</p>
+<ol><li>Founding AE job description</li><li>Interview scorecard</li><li>Comp plan guide</li><li>90-day ramp plan</li></ol>
+</div>
+</aside>
 <a class="card news" href="https://x.com/HarryStebbings/status/2137699366823723202" target="_blank" rel="noopener" data-topic="pipeline">
 <span class="thumb"><img src="../assets/newsroom/2026-12-29-gallo-multiple-champions.webp" alt="Founders Ramp card: &quot;You need more than one champion&quot; Marcello Gallo, chief revenue officer, quoted by 20VC host Harry Stebbings. Competition: &quot;If that champion with the competition is stronger than yours, you are in trouble.&quot; Winning deals: &quot;Having a champion is not the only reason we win.&quot; Source: Marcello Gallo, quoted by Harry Stebbings of 20VC on X, Dec 28, 2026." width="720" height="378" loading="lazy" decoding="async"></span>
 <div class="news-body"><span class="news-meta"><span class="news-topic">Pipeline and deals</span> <time datetime="2026-12-29">2026-12-29</time></span>
@@ -908,7 +927,7 @@
 </div>
 </footer>
 <script defer="" src="../js/quotes.js?v=rec3"></script>
-<script defer="" src="newsroom.js?v=nr2"></script>
+<script defer="" src="newsroom.js?v=nr3"></script>
 <script defer="" src="/js/nav.js?v=nav2"></script>
 </body>
 </html>

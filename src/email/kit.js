@@ -7,10 +7,12 @@
 // Optional: KIT_FORM_ID, KIT_TAG_ID, per-source tags, custom field key overrides.
 
 const API = "https://api.kit.com/v4";
-export const KIT_SYNC_SOURCES = new Set(["newsletter", "kit", "first_seller"]);
+export const KIT_SYNC_SOURCES = new Set(["newsletter", "kit", "first_seller", "case_study_inline", "briefing_inline"]);
 
 const SOURCE_TAG_ENV = {
   newsletter: "KIT_TAG_NEWSLETTER",
+  case_study_inline: "KIT_TAG_NEWSLETTER",
+  briefing_inline: "KIT_TAG_NEWSLETTER",
   kit: "KIT_TAG_KIT",
   first_seller: "KIT_TAG_FIRST_SELLER",
 };

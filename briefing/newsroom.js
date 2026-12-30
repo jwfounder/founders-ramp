@@ -58,6 +58,18 @@
       c.span.textContent = String(f === "all" ? all : (perTopic[f] || 0));
     });
     if (empty) empty.hidden = shown > 0;
+    // Keep the newsletter card after the newest two visible newsroom cards, including later daily additions.
+    var inline = grid && document.getElementById("nl-inline");
+    if (inline && inline.parentNode === grid) {
+      var visibleCards = index.filter(function (it) { return !it.el.hidden; });
+      if (visibleCards.length >= 2) {
+        var after = visibleCards[1].el;
+        if (after.nextElementSibling !== inline) after.insertAdjacentElement("afterend", inline);
+      } else if (visibleCards.length === 1) {
+        var first = visibleCards[0].el;
+        if (first.nextElementSibling !== inline) first.insertAdjacentElement("afterend", inline);
+      }
+    }
     if (clear) clear.hidden = !(input && input.value.length);
   }
 
