@@ -401,9 +401,11 @@ test("check page: no promise of an emailed write-up or plan; 'Have Justin follow
   assert.ok(!html.includes("Have Justin follow up"));
   assert.ok(html.includes("Get the Founders Ramp Weekly + free First-Sales-Hire Kit"));
   const priv = readFileSync(join(root, "privacy/index.html"), "utf8");
-  assert.ok(priv.includes("<p>Your answers to the check's three questions stay in your browser. We never receive them. If you leave your email, we keep which result you got, and for some results that shows how you answered.</p>"));
-  assert.ok(priv.includes("After your result shows, you can have Justin follow up. Only if you do, we keep your email and which result you got. We use them so Justin can follow up."));
-  const sec = priv.slice(priv.indexOf("<h2>The first sales hire check</h2>"), priv.indexOf("<h2>Have Justin follow up, on the calculator and the tracker</h2>"));
+  assert.ok(priv.includes("<p>Your answers to the check's three questions stay in your browser. We never receive them.</p>"));
+  assert.ok(priv.includes("Your check result is not included."));
+  const sec = priv.slice(priv.indexOf("<h2>The first sales hire check</h2>"), priv.indexOf("<h2>Newsletter signup on the calculator and the tracker</h2>"));
+  assert.ok(sec.includes("send it to Kit"));
+  assert.ok(sec.includes("You can unsubscribe at any time."));
   assert.ok(!/write-up|1-page plan|and nothing else/.test(sec), "check section: no write-up promise, no 'and nothing else'");
 });
 
@@ -412,7 +414,8 @@ test("capture notices are switched on in wrangler.toml (Justin, 5:20 PM ET) and 
   const vars = toml.slice(toml.indexOf("[vars]"));
   assert.match(vars, /^CAPTURE_NOTIFY = "on"$/m);
   const priv = readFileSync(join(root, "privacy/index.html"), "utf8");
-  assert.ok(priv.includes("When you leave your email, Justin gets an email notice so he can follow up."));
+  assert.ok(priv.includes("<h2>Earlier form submissions</h2>"));
+  assert.ok(!/have Justin follow up|so Justin can follow up/i.test(priv));
 });
 
 test("calculator + tracker: 'Have Justin follow up' sends only email + source, never inputs, numbers or the view", async () => {
@@ -437,8 +440,11 @@ test("calculator + tracker: 'Have Justin follow up' sends only email + source, n
 
 test("privacy: calculator + tracker section promises nothing is emailed back; no leftover checklist section", () => {
   const priv = readFileSync(join(root, "privacy/index.html"), "utf8");
-  assert.ok(priv.includes("<h2>Have Justin follow up, on the calculator and the tracker</h2>"));
-  assert.ok(priv.includes("you can leave your email so Justin can follow up. Only if you do, we keep your email, and nothing else: not the numbers you typed, your results or what you were looking at."));
+  assert.ok(priv.includes("<h2>Newsletter signup on the calculator and the tracker</h2>"));
+  const calcSec = priv.slice(priv.indexOf("<h2>Newsletter signup on the calculator and the tracker</h2>"), priv.indexOf("<h2>Earlier form submissions</h2>"));
+  assert.ok(calcSec.includes("send your email address to Kit"));
+  assert.ok(calcSec.includes("We don't collect the numbers you typed into the calculator or your results."));
+  assert.ok(calcSec.includes("You can unsubscribe at any time."));
   assert.ok(!/Email me my results|email you your results|checklist/i.test(priv));
   assert.equal(priv.split("<h2>").length - 1, new Set(priv.match(/<h2>[^<]*<\/h2>/g)).size, "no duplicated sections");
 });

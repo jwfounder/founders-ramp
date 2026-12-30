@@ -11,7 +11,7 @@ Contact: jw@foundersramp.net
 ## Start here
 - [Home](https://www.foundersramp.net/): Build a repeatable go-to-market strategy
 - [Approach](https://www.foundersramp.net/approach/): Build a go-to-market that works
-- [Services](https://www.foundersramp.net/services/): Sales Strategy, Sales Process, Sales Management, Installing the team, Deal and Call Coaching
+- [Newsletter](https://www.foundersramp.net/services/): Founders Ramp Weekly
 - [About](https://www.foundersramp.net/about/): Justin Weller and why Founders Ramp exists
 - [About Justin Weller](https://www.foundersramp.net/about/justin-weller/): Justin Weller has spent about 30 years in enterprise technology sales: Founding Sales Team at Workiva, ADP TotalChoice, Smartsheet, Alpha FMC, Nextel, TSR Wireless and Traq Wireless.
 - [Get the Founders Ramp Weekly + free First-Sales-Hire Kit](https://www.foundersramp.net/briefing/?ref=llms_txt_llms&utm_source=llms_txt_llms&utm_medium=site_cta&utm_campaign=fr_weekly#nl-inline)
