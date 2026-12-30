@@ -145,7 +145,7 @@ test("Kit payload records source and utm_source on the v4 upsert body", () => {
   assert.deepEqual(kitTagIds(data, { KIT_TAG_ID: "11", KIT_TAG_NEWSLETTER: "22", KIT_TAG_UTM_LINKEDIN: "33" }), ["11", "22", "33"]);
   assert.equal(kitReady({}), false);
   assert.equal(kitReady({ KIT_API_KEY: "k" }), true);
-  assert.deepEqual([...KIT_SYNC_SOURCES].sort(), ["briefing_inline", "case_study_inline", "first_seller", "kit", "newsletter"]);
+  assert.deepEqual([...KIT_SYNC_SOURCES].sort(), ["briefing_inline", "case_study_inline", "first_seller", "kit", "newsletter", "services_nl"]);
 });
 
 test("Kit enabled: /api/lead upserts the subscriber with X-Kit-Api-Key and source fields", async () => {

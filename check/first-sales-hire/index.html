@@ -50,6 +50,7 @@
   </style>
 <link href="/css/brand.css?v=b2" rel="stylesheet"/>
 <link href="/css/redesign.css?v=rd2" rel="stylesheet"/>
+<link href="/css/inline-signup.css?v=2" rel="stylesheet"/>
 </head>
 
 <body class="page-essay">
@@ -142,22 +143,10 @@
           <p>If you have a great lead engine and quality leads, hire an AE.</p>
           <p><a class="text-link" href="/answers/sdr-or-ae-first/">Read: Should a founder hire an SDR or an AE first?</a></p>
         </div>
-        <div id="chk-mail" class="chk-mail" hidden>
-          <form id="chk-email" action="/api/capture" method="post" novalidate>
-            <label for="chk-email-in">Your email</label>
-            <div class="chk-mail-row">
-              <input id="chk-email-in" type="email" name="email" required autocomplete="email" placeholder="you@company.com">
-              <button type="submit" class="btn">Have Justin follow up</button>
-            </div>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="source" value="check_plan"><input type="hidden" name="detail" value="">
-            <p class="chk-keep">We keep your email and which result you got (your result follows from your answers), so Justin can follow up. Reply or email jw@foundersramp.net and we'll stop and delete it.</p>
-          </form>
-          <p id="chk-mail-note" class="chk-keep" role="status" hidden></p>
-        </div>
         <div id="chk-after" hidden>
-          <p>Want to go over your result with Justin? Book 15 minutes with him.</p>
+          
           <div class="ask">
-            <a class="btn" href="https://cal.com/justin-weller-nsrjlg/15min" data-ask="check">Get a 15 minute look at your pipeline</a>
+            <a class="btn nl-cta-link" data-ask="check" href="/briefing/?ref=check_first_sales_hire_check&amp;utm_source=check_first_sales_hire_check&amp;utm_medium=site_cta&amp;utm_campaign=fr_weekly#nl-inline">Get the Founders Ramp Weekly + free First-Sales-Hire Kit</a>
           </div>
         </div>
       </div>
@@ -176,20 +165,6 @@
     var f=document.getElementById('chk-form'),out=document.getElementById('chk-out'),started=false;
     function ev(n,l){try{if(navigator.sendBeacon)navigator.sendBeacon('/api/event',new Blob([JSON.stringify({n:n,p:location.pathname,l:l||'',r:'',q:location.search})],{type:'text/plain'}));}catch(e){}}
     f.addEventListener('change',function(){if(!started){started=true;ev('check_start');}});
-    var mf=document.getElementById('chk-email'),mn=document.getElementById('chk-mail-note'),sending=false;
-    mf.addEventListener('submit',function(e){
-      e.preventDefault();
-      if(sending)return;
-      var em=mf.elements.email;
-      if(!em.value||!em.checkValidity()){mn.textContent='Please enter a working email address.';mn.hidden=false;em.focus();return;}
-      if(!mf.elements.detail.value||!window.fetch)return;
-      sending=true;
-      fetch('/api/capture',{method:'POST',body:new FormData(mf),credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){
-        if(j&&j.ok){mf.hidden=true;mn.textContent='Thanks. Justin will follow up at '+em.value+'.';}
-        else{mn.textContent='That did not go through. Please check your email address and try again, or write to jw@foundersramp.net.';sending=false;}
-        mn.hidden=false;
-      }).catch(function(){mn.textContent='That did not go through. Please try again, or write to jw@foundersramp.net.';mn.hidden=false;sending=false;});
-    });
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var a=['q1','q2','q3'].map(function(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:'';});
@@ -197,7 +172,7 @@
       var b=M[a.join('')];
       out.querySelectorAll('.chk-r').forEach(function(r){r.hidden=r.getAttribute('data-band')!==b;});
       document.getElementById('chk-after').hidden=false;
-      var mf=document.getElementById('chk-email');mf.elements.detail.value=b;document.getElementById('chk-mail').hidden=false;
+      
       
       out.hidden=false;out.focus();
       ev('check_result');

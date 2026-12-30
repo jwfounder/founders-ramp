@@ -34,3 +34,6 @@
  .nl-inline .nl-form{grid-template-columns:minmax(0,1fr)}
  .nl-inline .nl-form .btn{width:100%}
 }
+
+a.nl-cta-link{white-space:normal;max-width:100%;box-sizing:border-box;text-align:center;line-height:1.35;display:inline-block;height:auto}
+@media(max-width:640px){a.nl-cta-link{padding-left:12px;padding-right:12px;overflow-wrap:anywhere}}

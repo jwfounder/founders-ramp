@@ -41,8 +41,8 @@ const GO_REDIRECTS = {
   "fr7-thiel-li": "https://www.foundersramp.net/writings/product-distribution.html?utm_source=linkedin&utm_medium=social&utm_campaign=borrowed&utm_content=thiel",
   "fr7-justin-payback-li": "https://www.foundersramp.net/answers/first-sales-hire-payback/?utm_source=linkedin&utm_medium=personal&utm_campaign=fr-views-7day&utm_content=first-sales-hire-payback",
   "fr7-justin-lesson-li": "https://www.foundersramp.net/answers/founding-ae-salary/?utm_source=linkedin&utm_medium=personal&utm_campaign=fr-views-7day&utm_content=founding-ae-salary",
-  "book": "https://cal.com/justin-weller-nsrjlg/15min",
-  "book15": "https://cal.com/justin-weller-nsrjlg/15min",
+  "book": "https://www.foundersramp.net/briefing/?ref=go_book&utm_source=go_book&utm_medium=site_cta&utm_campaign=fr_weekly#nl-inline",
+  "book15": "https://www.foundersramp.net/briefing/?ref=go_book15&utm_source=go_book15&utm_medium=site_cta&utm_campaign=fr_weekly#nl-inline",
   "calculator": "https://www.foundersramp.net/tools/first-hire-payback/",
   "2026-10-20-li-comment": "https://www.foundersramp.net/writings/five-green-fields?utm_source=linkedin&utm_medium=social&utm_campaign=2026-10-20-five-green-fields&utm_content=comment",
   "2026-10-20-x-reply": "https://www.foundersramp.net/writings/five-green-fields?utm_source=x&utm_medium=social&utm_campaign=2026-10-20-five-green-fields&utm_content=reply",
@@ -52,7 +52,7 @@ const GO_REDIRECTS = {
   "2026-10-29-x-jobs": "https://www.foundersramp.net/tracker/?utm_source=x&utm_medium=social&utm_campaign=2026-10-29-jobs&utm_content=reply",
 };
 
-const GO_ALLOWED_PREFIXES = ["https://www.foundersramp.net/", "https://cal.com/justin-weller-nsrjlg/"];
+const GO_ALLOWED_PREFIXES = ["https://www.foundersramp.net/"];
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 // Link unfurlers and scripts fetch /go/ links without a person clicking; those still redirect but are not counted.
 const GO_SKIP_UA = /bot|crawl|spider|headless|preview|facebookexternalhit|embedly|whatsapp|slack|discord|telegram|skype|curl|wget|python|go-http|node-fetch|okhttp|axios/i;
@@ -476,6 +476,7 @@ function utmFromLead(form, refererSearch) {
 const INLINE_NEWSLETTER_PAGES = {
   case_study_inline: "/case-studies/ai-enterprise-compliance/",
   briefing_inline: "/briefing/",
+  services_nl: "/services/",
 };
 function inlineUTM(utm, source) {
   if (!Object.keys(utm).length) return { utm_source: source, utm_medium: "inline", utm_campaign: "fr_weekly", utm_content: source };

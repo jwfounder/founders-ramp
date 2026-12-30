@@ -46,14 +46,14 @@ async function go(path, { ua = BROWSER, method = "GET", headers = {}, ctx } = {}
 }
 
 test("allowlist: every /go/ destination is https on an allowed prefix", () => {
-  assert.deepEqual([...PREFIXES], ["https://www.foundersramp.net/", "https://cal.com/justin-weller-nsrjlg/"]);
+  assert.deepEqual([...PREFIXES], ["https://www.foundersramp.net/"]);
   for (const [slug, t] of Object.entries(GO)) {
     assert.match(slug, /^[a-z0-9-]+$/, slug);
     assert.ok(PREFIXES.some((p) => t.startsWith(p)), slug + " -> " + t);
     assert.doesNotThrow(() => new URL(t));
   }
-  assert.equal(GO.book, "https://cal.com/justin-weller-nsrjlg/15min");
-  assert.equal(GO.book15, "https://cal.com/justin-weller-nsrjlg/15min");
+  assert.equal(GO.book, "https://www.foundersramp.net/briefing/?ref=go_book&utm_source=go_book&utm_medium=site_cta&utm_campaign=fr_weekly#nl-inline");
+  assert.equal(GO.book15, "https://www.foundersramp.net/briefing/?ref=go_book15&utm_source=go_book15&utm_medium=site_cta&utm_campaign=fr_weekly#nl-inline");
   assert.equal(GO.calculator, "https://www.foundersramp.net/tools/first-hire-payback/");
 });
 
@@ -70,23 +70,23 @@ test("existing slugs: Location byte-identical when no query is sent", async () =
   assert.equal(loc, GO.book, "trailing slash");
 });
 
-test("/go/book and /go/book15 both go to the 15-minute event", async () => {
+test("/go/book and /go/book15 both go to the newsletter signup", async () => {
   const a = await go("/go/book");
   const b = await go("/go/book15");
   const c = await go("/go/book15/");
   assert.equal(a.res.status, 302);
   assert.equal(b.res.status, 302);
   assert.equal(c.res.status, 302);
-  assert.equal(a.loc, "https://cal.com/justin-weller-nsrjlg/15min");
-  assert.equal(b.loc, "https://cal.com/justin-weller-nsrjlg/15min");
-  assert.equal(c.loc, "https://cal.com/justin-weller-nsrjlg/15min");
+  assert.equal(a.loc, GO.book);
+  assert.equal(b.loc, GO.book15);
+  assert.equal(c.loc, GO.book15);
 });
 
 test("utm_* and ref are passed on; other params are dropped", async () => {
-  const { loc } = await go("/go/book?utm_source=partner&utm_campaign=acme-cfo&ref=Acme-CFO&email=a%40b.com&next=https://evil.com&utm_foo=x");
-  assert.equal(loc, "https://cal.com/justin-weller-nsrjlg/15min?utm_source=partner&utm_campaign=acme-cfo&ref=acme-cfo");
+  const { loc } = await go("/go/calculator?utm_source=partner&utm_campaign=acme-cfo&ref=Acme-CFO&email=a%40b.com&next=https://evil.com&utm_foo=x");
+  assert.equal(loc, "https://www.foundersramp.net/tools/first-hire-payback/?utm_source=partner&utm_campaign=acme-cfo&ref=acme-cfo");
   const u = new URL(loc);
-  assert.equal(u.origin, "https://cal.com");
+  assert.equal(u.origin, "https://www.foundersramp.net");
   assert.equal(u.searchParams.get("email"), null);
   assert.equal(u.searchParams.get("next"), null);
 });
@@ -116,11 +116,11 @@ test("no open redirect: unknown slugs, encoded paths and absolute URLs are not r
 });
 
 test("a click is counted as one go_click event, host-only referrer, no personal data", async () => {
-  const { env } = await go("/go/book?utm_source=partner&ref=acme-cfo", { headers: { referer: "https://www.linkedin.com/feed/update/xyz?trk=1" } });
+  const { env } = await go("/go/calculator?utm_source=partner&ref=acme-cfo", { headers: { referer: "https://www.linkedin.com/feed/update/xyz?trk=1" } });
   assert.equal(env.added.length, 1);
   assert.deepEqual(env.added[0], {
     kind: "event",
-    data: { name: "go_click", path: "/go/book", label: "book", referrer_host: "www.linkedin.com", utm: { utm_source: "partner" }, ref: "acme-cfo", country: "" },
+    data: { name: "go_click", path: "/go/calculator", label: "calculator", referrer_host: "www.linkedin.com", utm: { utm_source: "partner" }, ref: "acme-cfo", country: "" },
   });
   const { env: e2 } = await go("/go/2026-10-22-x-jobs");
   assert.deepEqual(e2.added[0].data.utm, { utm_source: "x", utm_medium: "social", utm_campaign: "2026-10-22-jobs", utm_content: "reply" });
@@ -252,7 +252,7 @@ test("check page: check_start on first change, check_result on submit; both stor
   fl.change.forEach((f) => f({}));
   fl.submit.forEach((f) => f({ preventDefault() {} }));
   assert.deepEqual(sent.map((s) => s.body.n), ["check_start", "check_result"]);
-  assert.equal(mailForm.elements.detail.value, "hire-ae", "email step gets the band only after the result shows");
+  assert.equal(mailForm.elements.detail.value, "", "retired follow-up step is no longer used");
   assert.equal(sent[0].body.l, "", "check_start sends no label");
   assert.equal(sent[1].body.l, "", "check_result sends no label (F1): the page never sends the band in an event");
   for (const s of sent) {
@@ -357,23 +357,12 @@ test("capture: a Resend failure never breaks the stored request", async () => {
   } finally { globalThis.fetch = real; }
 });
 
-test("check page: email step posts only email, source, detail and the honeypot to /api/capture", () => {
+test("check page: results offer the newsletter instead of a follow-up", () => {
   const html = readFileSync(join(root, "check/first-sales-hire/index.html"), "utf8");
-  const form = /<form id="chk-email"[\s\S]*?<\/form>/.exec(html)[0];
-  assert.match(form, /action="\/api\/capture"/);
-  assert.match(form, /name="source" value="check_plan"/);
-  const names = [...form.matchAll(/name="([^"]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(names, ["detail", "email", "source", "website"]);
-  assert.match(html, /<div id="chk-mail" class="chk-mail" hidden>/, "hidden until a result shows");
-});
-
-test("quiz email box carries Justin's approved keep line word for word (Nov 2, 4:58 PM ET)", () => {
-  const html = readFileSync(join(root, "check/first-sales-hire/index.html"), "utf8");
-  const box = html.slice(html.indexOf('id="chk-mail"'), html.indexOf('id="chk-after"'));
-  assert.ok(box.includes(`<p class="chk-keep">We keep your email and which result you got (your result follows from your answers), so Justin can follow up. Reply or email jw@foundersramp.net and we'll stop and delete it.</p>`));
-  assert.ok(html.includes("mn.textContent='Thanks. Justin will follow up at '+em.value+'.';"), "thank-you line");
-  assert.ok(!/write-up and 1-page plan will/.test(html), "no promise of a write-up or plan");
-  assert.ok(html.includes("ev('check_result');") && !/ev\('check_result',/.test(html), "F1: check_result sent without a label");
+  assert.ok(!html.includes('id="chk-email"'));
+  assert.ok(!html.includes('action="/api/capture"'));
+  assert.ok(html.includes("Get the Founders Ramp Weekly + free First-Sales-Hire Kit"));
+  assert.ok(html.includes("check_result"));
 });
 
 test("capture notices use their own 20-a-day budget (/capture-slot), never First Seller's /welcome-slot (F2)", async () => {
@@ -409,10 +398,8 @@ test("privacy: check requests named in the deletion paragraph", () => {
 
 test("check page: no promise of an emailed write-up or plan; 'Have Justin follow up' (Justin reviews each lead himself, 5:16 PM ET)", () => {
   const html = readFileSync(join(root, "check/first-sales-hire/index.html"), "utf8");
-  const box = html.slice(html.indexOf('id="chk-mail"'), html.indexOf('id="chk-after"'));
-  assert.ok(box.includes('<label for="chk-email-in">Your email</label>'));
-  assert.ok(box.includes('<button type="submit" class="btn">Have Justin follow up</button>'));
-  assert.ok(!/write-up|1-page plan|Send it to me/i.test(box));
+  assert.ok(!html.includes("Have Justin follow up"));
+  assert.ok(html.includes("Get the Founders Ramp Weekly + free First-Sales-Hire Kit"));
   const priv = readFileSync(join(root, "privacy/index.html"), "utf8");
   assert.ok(priv.includes("<p>Your answers to the check's three questions stay in your browser. We never receive them. If you leave your email, we keep which result you got, and for some results that shows how you answered.</p>"));
   assert.ok(priv.includes("After your result shows, you can have Justin follow up. Only if you do, we keep your email and which result you got. We use them so Justin can follow up."));
@@ -434,14 +421,9 @@ test("calculator + tracker: 'Have Justin follow up' sends only email + source, n
     assert.equal((html.match(/<section class="fr-cap[ "]/g) || []).length, 1, f);
     const at = html.indexOf('class="fr-cap');
     const box = html.slice(at, html.indexOf("</section>", at));
-    assert.deepEqual([...box.matchAll(/name="([a-z]+)"/g)].map((m) => m[1]).sort(), ["email", "source", "website"], f);
-    assert.ok(box.includes(`value="${src}"`), f);
-    assert.ok(box.includes(`<p class="fr-cap-keep">We keep only your email, so Justin can follow up. Reply or email jw@foundersramp.net and we'll stop and delete it.</p>`), f);
-    assert.ok(html.includes('<script src="/js/capture.js?v=1" defer></script>'), f);
-    assert.ok(box.includes('<label for="fr-cap-in">Your email</label>') && box.includes('<button type="submit" class="btn">Have Justin follow up</button>'), f);
-    assert.ok(!/Email me my results|Send it to me/.test(box), f + ": no promise to email results");
-    const form = box.slice(0, box.indexOf("</form>"));
-    assert.ok(!/<(select|textarea)|type="(number|range|checkbox|radio)"/.test(form), f + ": no page inputs inside the capture form");
+    assert.ok(!box.includes("<form"), f);
+    assert.ok(!box.includes("Have Justin follow up"), f);
+    assert.ok(box.includes("Get the Founders Ramp Weekly + free First-Sales-Hire Kit"), f);
   }
   const calc = readFileSync(join(root, "tools/first-hire-payback/index.html"), "utf8");
   assert.ok(calc.indexOf('class="fr-cap') > calc.indexOf("</form>"), "capture form is outside the calculator form");

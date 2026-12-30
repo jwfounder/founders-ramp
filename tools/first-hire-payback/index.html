@@ -127,6 +127,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.foundersramp.net/"}, {"@type": "ListItem", "position": 2, "name": "First hire payback calculator", "item": "https://www.foundersramp.net/tools/first-hire-payback/"}]}</script>
 <link href="/css/brand.css?v=b2" rel="stylesheet"/>
 <link href="/css/redesign.css?v=rd2" rel="stylesheet"/>
+<link href="/css/inline-signup.css?v=2" rel="stylesheet"/>
 </head>
 
 <body class="page-essay">
@@ -343,18 +344,7 @@
       </div>
 
 
-      <section class="fr-cap wide" aria-label="Have Justin follow up">
-        <form class="fr-cap-form" action="/api/capture" method="post" novalidate>
-          <label for="fr-cap-in">Your email</label>
-          <div class="fr-cap-row">
-            <input id="fr-cap-in" type="email" name="email" required autocomplete="email" placeholder="you@company.com">
-            <button type="submit" class="btn">Have Justin follow up</button>
-          </div>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="source" value="calc_results">
-          <p class="fr-cap-keep">We keep only your email, so Justin can follow up. Reply or email jw@foundersramp.net and we'll stop and delete it.</p>
-        </form>
-        <p class="fr-cap-note" role="status" hidden></p>
-      </section>
+      <section class="fr-cap wide" aria-label="Newsletter"><a class="btn nl-cta-link" href="/briefing/?ref=tools_first_hire_payback_results&amp;utm_source=tools_first_hire_payback_results&amp;utm_medium=site_cta&amp;utm_campaign=fr_weekly#nl-inline">Get the Founders Ramp Weekly + free First-Sales-Hire Kit</a></section>
 
       <div class="chart-box wide">
         <div class="legend" aria-hidden="true">
@@ -419,9 +409,9 @@
   <div class="wrap">
     <div class="cta-block">
       <div class="cta-row">
-        <a class="btn" id="cta" href="https://cal.com/justin-weller-nsrjlg/15min">Check my numbers with Justin</a>
+        <a class="btn nl-cta-link" id="cta" href="/briefing/?ref=tools_first_hire_payback_end&amp;utm_source=tools_first_hire_payback_end&amp;utm_medium=site_cta&amp;utm_campaign=fr_weekly#nl-inline">Get the Founders Ramp Weekly + free First-Sales-Hire Kit</a>
       </div>
-      <p class="cta-sub">15 minutes, free, no pitch deck needed.</p>
+      
     </div>
   </div>
   <aside data-affiliate-slot hidden aria-hidden="true"></aside>
@@ -1031,9 +1021,7 @@
       el("rows").innerHTML = rows.join("");
 
       var cta = el("cta");
-      if (!ok || r.paybackCash === null) cta.textContent = "Get my first hire paying back faster";
-      else if (r.paybackCash > 18) cta.textContent = "Shorten my month " + r.paybackCash + " payback";
-      else cta.textContent = "Check my numbers with Justin";
+      cta.textContent = "Get the Founders Ramp Weekly + free First-Sales-Hire Kit";
 
       el("s-signed").textContent = ok ? (r.paybackSigned ? "month " + r.paybackSigned : "5 yrs+") : "not set";
       el("s-cash").textContent = ok ? (r.paybackCash ? "month " + r.paybackCash : "5 yrs+") : "not set";
